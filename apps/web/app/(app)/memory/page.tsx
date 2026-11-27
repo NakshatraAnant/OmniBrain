@@ -33,19 +33,19 @@ function Memory() {
       {(tab === "items" || tab === "review") && (
         <div className="mt-3 space-y-3">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filters">
-            <select aria-label="Company filter" className="rounded-md border border-line bg-bg px-2 py-1 text-sm" value={f.company} onChange={(e) => setF({ ...f, company: e.target.value })}>
+            <select aria-label="Company filter" className="rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-[13px] text-ink outline-none transition hover:border-line-strong focus:border-accent focus:ring-4 focus:ring-accent/15" value={f.company} onChange={(e) => setF({ ...f, company: e.target.value })}>
               <option value="current">Current company</option><option value="all">All scopes</option>{companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
-            <select aria-label="Scope filter" className="rounded-md border border-line bg-bg px-2 py-1 text-sm" value={f.scope} onChange={(e) => setF({ ...f, scope: e.target.value })}>
+            <select aria-label="Scope filter" className="rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-[13px] text-ink outline-none transition hover:border-line-strong focus:border-accent focus:ring-4 focus:ring-accent/15" value={f.scope} onChange={(e) => setF({ ...f, scope: e.target.value })}>
               <option value="">All scopes</option><option value="user">User</option><option value="company">Company</option><option value="project">Project</option></select>
-            {tab === "items" && <select aria-label="Status filter" className="rounded-md border border-line bg-bg px-2 py-1 text-sm" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })}>
+            {tab === "items" && <select aria-label="Status filter" className="rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-[13px] text-ink outline-none transition hover:border-line-strong focus:border-accent focus:ring-4 focus:ring-accent/15" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })}>
               <option value="">Any status</option><option value="active">Active</option><option value="candidate">Candidate</option><option value="superseded">Superseded</option><option value="rejected">Rejected</option></select>}
             <input aria-label="Search memory" className={`${inputCls} max-w-xs`} placeholder="Search statements…" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
           </div>
           {tab === "items" && (
             <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); act(() => api("/v1/memory", { json: { ...add, company_id: add.scope === "user" ? null : scope.companyId } }), "Remembered (confirmed, owner-stated)").then(() => setAdd({ ...add, statement: "" })); }}>
               <input aria-label="New memory statement" required className={`${inputCls} flex-1`} placeholder="Tell OMNIBRAIN something to remember (one atomic fact)…" value={add.statement} onChange={(e) => setAdd({ ...add, statement: e.target.value })} />
-              <select aria-label="Memory scope" className="rounded-md border border-line bg-bg px-2 py-1 text-sm" value={add.scope} onChange={(e) => setAdd({ ...add, scope: e.target.value })}><option value="company">this company</option><option value="user">me (all companies)</option></select>
-              <select aria-label="Memory kind" className="rounded-md border border-line bg-bg px-2 py-1 text-sm" value={add.kind} onChange={(e) => setAdd({ ...add, kind: e.target.value })}>{["fact", "metric", "preference", "policy", "lesson"].map((k) => <option key={k}>{k}</option>)}</select>
+              <select aria-label="Memory scope" className="rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-[13px] text-ink outline-none transition hover:border-line-strong focus:border-accent focus:ring-4 focus:ring-accent/15" value={add.scope} onChange={(e) => setAdd({ ...add, scope: e.target.value })}><option value="company">this company</option><option value="user">me (all companies)</option></select>
+              <select aria-label="Memory kind" className="rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-[13px] text-ink outline-none transition hover:border-line-strong focus:border-accent focus:ring-4 focus:ring-accent/15" value={add.kind} onChange={(e) => setAdd({ ...add, kind: e.target.value })}>{["fact", "metric", "preference", "policy", "lesson"].map((k) => <option key={k}>{k}</option>)}</select>
               <Button type="submit" variant="primary">Remember</Button>
             </form>
           )}
@@ -118,7 +118,7 @@ function Memory() {
 function ResolveButton({ id, onDone }: { id: string; onDone: () => void }) {
   const [v, setV] = useState("");
   return <form className="flex gap-1" onSubmit={async (e) => { e.preventDefault(); await api(`/v1/predictions/${id}/resolve`, { json: { actual: Number(v) } }); onDone(); }}>
-    <input aria-label="Actual value" type="number" step="any" className="w-24 rounded border border-line bg-bg px-1 text-sm" value={v} onChange={(e) => setV(e.target.value)} /><Button type="submit">Resolve</Button></form>;
+    <input aria-label="Actual value" type="number" step="any" className="w-24 rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-[13px] text-ink outline-none transition hover:border-line-strong focus:border-accent focus:ring-4 focus:ring-accent/15" value={v} onChange={(e) => setV(e.target.value)} /><Button type="submit">Resolve</Button></form>;
 }
 
 export default function Page() { return <Suspense><Memory /></Suspense>; }

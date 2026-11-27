@@ -90,7 +90,7 @@ export default function Knowledge() {
               </form>
               {hits && (hits.length === 0 ? <p className="mt-3 text-sm text-mute">No results in scope.</p> : (
                 <ol className="mt-3 space-y-2">{hits.map((h, i) => (
-                  <li key={h.chunk_id} className="rounded border border-line p-2 text-sm"><p className="text-xs text-mute">#{i + 1} · score {h.score} · vector rank {h.vector_rank ?? "—"} · keyword rank {h.keyword_rank ?? "—"} · <Status value={h.freshness} /> · grade {h.credibility}</p>
+                  <li key={h.chunk_id} className="rounded-xl border border-line bg-panel-2 p-3 text-sm"><p className="text-xs text-mute">#{i + 1} · score {h.score} · vector rank {h.vector_rank ?? "—"} · keyword rank {h.keyword_rank ?? "—"} · <Status value={h.freshness} /> · grade {h.credibility}</p>
                     <p className="text-xs font-medium">{h.source.title} › {h.source.section_path} (v{h.source.doc_version})</p><p className="mt-1 line-clamp-4 whitespace-pre-wrap">{h.text}</p></li>))}</ol>
               ))}
             </Card>
@@ -101,7 +101,7 @@ export default function Knowledge() {
                 <Card key={x.id} title={`Conflict: ${x.subject}`}>
                   <p className="text-sm">{x.description}</p>
                   <div className="mt-2 grid gap-2 md:grid-cols-2">{[["A", x.chunk_a, x.a_header, x.a_text], ["B", x.chunk_b, x.b_header, x.b_text]].map(([l, id, h, t]) => (
-                    <div key={l} className="rounded border border-line p-2 text-xs"><p className="font-medium">{l}: {h}</p><p className="mt-1 line-clamp-5">{t}</p>
+                    <div key={l} className="rounded-xl border border-line bg-panel-2 p-3 text-xs"><p className="font-medium">{l}: {h}</p><p className="mt-1 line-clamp-5">{t}</p>
                       <Button className="mt-2" onClick={() => act(() => api(`/v1/contradictions/${x.id}/resolve`, { json: { action: "prefer", winner_chunk: id } }), "Resolved — the other chunk is superseded")}>Prefer {l}</Button></div>))}</div>
                   <Button variant="ghost" className="mt-2" onClick={() => act(() => api(`/v1/contradictions/${x.id}/resolve`, { json: { action: "dismiss" } }), "Dismissed")}>Not a contradiction</Button>
                 </Card>))}</div>}
@@ -127,7 +127,7 @@ function DocPreview({ id }: { id: string }) {
       <p className="font-medium">{x.title}</p>
       <p className="text-xs text-mute">{x.source_uri} · {x.publisher || "—"} · fetched {dt(x.fetched_at)} · hash {x.content_hash?.slice(0, 16)} · {x.mime}</p>
       <div><p className="font-medium">Versions</p><ul className="text-xs">{(v.data || []).map((y) => <li key={y.id}>v{y.version} <Status value={y.status} /> · {y.chunk_count} chunks · {y.parser} · {dt(y.created_at)} {y.error && <span className="text-bad">{y.error}</span>}</li>)}</ul></div>
-      <div><p className="font-medium">Chunks (first 40)</p><ul className="space-y-1">{x.preview.map((c: any) => <li key={c.id} className="rounded border border-line p-1.5 text-xs"><p className="text-mute">#{c.seq} · {c.section_path || "—"} · {c.element} · {c.tokens} tok · {short(c.id)}</p><p className="line-clamp-3 whitespace-pre-wrap">{c.text}</p></li>)}</ul></div>
+      <div><p className="font-medium">Chunks (first 40)</p><ul className="space-y-1">{x.preview.map((c: any) => <li key={c.id} className="rounded-lg border border-line bg-panel-2 p-2 text-xs"><p className="text-mute">#{c.seq} · {c.section_path || "—"} · {c.element} · {c.tokens} tok · {short(c.id)}</p><p className="line-clamp-3 whitespace-pre-wrap">{c.text}</p></li>)}</ul></div>
     </div>
   );
 }

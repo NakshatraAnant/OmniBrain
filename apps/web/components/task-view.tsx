@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { api, ApiError, useApi } from "@/lib/api";
 import { ago, dt, md, short, usd } from "@/lib/format";
 import { stepUp } from "@/lib/webauthn";
-import { ActionClass, Badge, Button, Card, cx, ErrorCard, LiveRegion, ModeBadge, Skeleton, Status } from "./ui";
+import { Icon } from "./icons";
+import { ActionClass, Badge, Button, Card, cx, ErrorCard, inputCls, LiveRegion, ModeBadge, Skeleton, Status } from "./ui";
 
 type Ev = { id: number; type: string; data: any; at: string };
 
@@ -61,32 +62,42 @@ export function TaskView({ taskId, onRetried }: { taskId: string; onRetried?: (i
   return (
     <div className="space-y-3">
       <LiveRegion message={`Task status ${status}`} />
-      <div className="rounded-lg border border-line bg-panel p-3">
-        <div className="flex flex-wrap items-start justify-between gap-2">
+      <div className="surface animate-in p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs text-mute">{t.company_name} · {dt(t.created_at)} · task {short(t.id)}</p>
-            <p className="mt-0.5 whitespace-pre-wrap font-medium">{t.goal}</p>
+            <p className="text-[11.5px] text-mute">{t.company_name} · {dt(t.created_at)} · task <span className="font-mono">{short(t.id)}</span></p>
+            <p className="mt-1 whitespace-pre-wrap text-[16px] font-semibold leading-snug tracking-[-0.01em]">{t.goal}</p>
           </div>
           <div className="flex items-center gap-2">
             <Status value={status} />
             {res.model_mode && <ModeBadge mode={res.model_mode} />}
-            <span className={cx("h-2 w-2 rounded-full", connected ? "bg-good" : "bg-line")} title={connected ? "live stream connected" : "stream idle"} />
+            <span className={cx("h-2 w-2 rounded-full", connected ? "live-dot bg-good" : "bg-line-strong")} title={connected ? "live stream connected" : "stream idle"} />
           </div>
         </div>
-        <ol className="mt-3 flex flex-wrap gap-1" aria-label="Task lifecycle">
-          {STAGES.map((s) => {
+        <ol className="mt-4 flex flex-wrap items-center gap-y-2" aria-label="Task lifecycle">
+          {STAGES.map((s, n) => {
             const idx = STAGES.indexOf(status), me = STAGES.indexOf(s);
             const reached = status === "done" || (idx >= 0 && me <= idx);
-            return <li key={s} className={cx("rounded px-2 py-0.5 text-[11px]", s === status ? "bg-accent text-white" : reached ? "bg-accent/15 text-accent" : "bg-line/50 text-mute")}>{s.replace("_", " ")}</li>;
+            const now = s === status && status !== "done";
+            return (
+              <li key={s} className="flex items-center">
+                {n > 0 && <span aria-hidden className={cx("mx-1.5 h-px w-4 sm:w-6", reached ? "bg-accent/60" : "bg-line-strong")} />}
+                <span className={cx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium",
+                  now ? "brand-gradient border-transparent text-white shadow-glow" : reached ? "border-accent/30 bg-accent/10 text-accent" : "border-line text-mute")}>
+                  {reached && !now ? <Icon name="check" size={11} /> : <span aria-hidden className={cx("h-1.5 w-1.5 rounded-full", now ? "animate-pulse bg-white" : "bg-line-strong")} />}
+                  {s.replace("_", " ")}
+                </span>
+              </li>
+            );
           })}
-          {["failed", "cancelled"].includes(status) && <li className="rounded bg-bad px-2 py-0.5 text-[11px] text-white">{status}{t.status_reason ? `: ${t.status_reason}` : ""}</li>}
+          {["failed", "cancelled"].includes(status) && <li className="ml-2 rounded-full bg-bad px-2.5 py-0.5 text-[11px] font-medium text-white">{status}{t.status_reason ? `: ${t.status_reason}` : ""}</li>}
         </ol>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3">
           {!terminal && <Button variant="danger" busy={busy === "cancel"} onClick={() => act("cancel", () => api(`/v1/tasks/${taskId}/cancel`, { json: { reason: "stopped from Command Center" } }))}>Stop task</Button>}
           {["failed", "cancelled"].includes(status) && <Button busy={busy === "retry"} onClick={() => act("retry", async () => { const r = await api<any>(`/v1/tasks/${taskId}/retry`, { method: "POST" }); onRetried?.(r.task_id); })}>Retry</Button>}
           <Button variant="ghost" onClick={() => setShowTrace((v) => !v)}>{showTrace ? "Hide" : "Show"} work (trace)</Button>
-          <Link className="text-sm text-accent underline-offset-2 hover:underline" href={`/tasks/${taskId}`}>Open task page</Link>
-          <span className="ml-auto text-xs text-mute">cost {usd(t.cost_usd)} of {usd(Number(t.budget_usd), 2)} · autonomy ≤ {t.autonomy_max}</span>
+          <Link className="text-[13px] font-medium text-accent underline-offset-2 hover:underline" href={`/tasks/${taskId}`}>Open task page</Link>
+          <span className="ml-auto text-xs text-mute">cost <b className="font-semibold text-ink tabular-nums">{usd(t.cost_usd)}</b> of {usd(Number(t.budget_usd), 2)} · autonomy ≤ {t.autonomy_max}</span>
         </div>
         <ErrorCard error={err} />
       </div>
@@ -96,12 +107,13 @@ export function TaskView({ taskId, onRetried }: { taskId: string; onRetried?: (i
       {plan && (
         <Card title={<span>Plan <span className="font-normal text-mute">· {plan.summary}</span></span>} actions={<Badge>{plan.planner || "model"}</Badge>}>
           {routing && <p className="mb-2 text-xs text-mute">Routing: owner <b className="text-ink">{routing.owner}</b>{routing.contributors?.length ? `, contributors ${routing.contributors.join(", ")}` : ""} — {routing.rationale?.slice(0, 2).join("; ")}</p>}
-          <ol className="space-y-1.5">
+          <ol className="relative space-y-2 before:absolute before:bottom-3 before:left-[11px] before:top-3 before:w-px before:bg-line">
             {plan.steps.map((s: any, i: number) => {
               const step = (t.steps || []).find((x: any) => x.seq === i + 1);
               return (
-                <li key={s.id} className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className="w-6 text-right font-mono text-xs text-mute">{i + 1}</span>
+                <li key={s.id} className="relative flex flex-wrap items-center gap-2 text-sm">
+                  <span className={cx("relative z-[1] grid h-6 w-6 place-items-center rounded-full border text-[11px] font-semibold",
+                    step?.status === "done" ? "border-good/40 bg-good/10 text-good" : step?.status === "failed" ? "border-bad/40 bg-bad/10 text-bad" : "border-line bg-panel text-mute")}>{i + 1}</span>
                   <Status value={step?.status || "pending"} />
                   <ActionClass value={s.action_class} />
                   <span className="font-mono text-xs">{s.tool || s.kind}</span>
@@ -124,13 +136,13 @@ export function TaskView({ taskId, onRetried }: { taskId: string; onRetried?: (i
         </>}>
           <div className="prose-ob text-sm" dangerouslySetInnerHTML={{ __html: md(res.answer_markdown) }} />
           {res.confidence?.reason && <p className="mt-2 text-xs text-mute">Confidence reason: {res.confidence.reason}</p>}
-          {res.limitations?.map((l: string) => <p key={l} className="mt-2 rounded border border-warn/40 bg-warn/5 px-2 py-1 text-xs text-warn">{l}</p>)}
+          {res.limitations?.map((l: string) => <p key={l} className="mt-2 rounded-lg border border-warn/30 bg-warn/[.07] px-2.5 py-1.5 text-xs text-warn">{l}</p>)}
           {res.sources?.length > 0 && (
             <details className="mt-3" open>
-              <summary className="cursor-pointer text-sm font-medium">Sources ({res.sources.length})</summary>
-              <ul className="mt-2 space-y-1.5">
+              <summary className="cursor-pointer text-sm font-semibold">Sources ({res.sources.length})</summary>
+              <ul className="mt-2 grid gap-1.5">
                 {res.sources.map((s: any) => (
-                  <li key={s.label} className="text-xs">
+                  <li key={s.label} className="rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-xs">
                     <span className="font-mono text-accent">[{s.label}]</span> {s.title} › <span className="text-mute">{s.section_path || "—"}</span>{" "}
                     <Badge tone={s.credibility <= "B" ? "good" : "warn"}>grade {s.credibility}</Badge> <Status value={s.freshness} />
                     <span className="text-mute"> · chunk {short(s.chunk_id)} · {s.licence}</span>
@@ -141,9 +153,9 @@ export function TaskView({ taskId, onRetried }: { taskId: string; onRetried?: (i
           )}
           {res.computations?.length > 0 && (
             <details className="mt-2">
-              <summary className="cursor-pointer text-sm font-medium">Computations ({res.computations.length}) — every number traced to a sandbox run</summary>
+              <summary className="cursor-pointer text-sm font-semibold">Computations ({res.computations.length}) — every number traced to a sandbox run</summary>
               {res.computations.map((c: any) => (
-                <div key={c.execution_id} className="mt-2 rounded border border-line p-2 text-xs">
+                <div key={c.execution_id} className="mt-2 rounded-lg border border-line bg-panel-2 p-2.5 text-xs">
                   <p><b>{c.label}</b> · <span className="font-mono">{c.calculator}</span> · execution {short(c.execution_id)} · code sha256 {c.code_sha256?.slice(0, 12)}</p>
                   <pre className="mt-1 overflow-x-auto whitespace-pre-wrap text-[11px] text-mute">{JSON.stringify(c.params)}</pre>
                 </div>
@@ -152,19 +164,19 @@ export function TaskView({ taskId, onRetried }: { taskId: string; onRetried?: (i
           )}
           {verify && (
             <details className="mt-2">
-              <summary className="cursor-pointer text-sm font-medium">Verification ({verify.checks?.filter((c: any) => c.passed === false).length || 0} failed checks){res.revised ? " · revised once" : ""}</summary>
+              <summary className="cursor-pointer text-sm font-semibold">Verification ({verify.checks?.filter((c: any) => c.passed === false).length || 0} failed checks){res.revised ? " · revised once" : ""}</summary>
               <ul className="mt-1 space-y-0.5 text-xs">
                 {verify.checks?.map((c: any) => <li key={c.id}><Status value={c.passed === false ? "failed" : "passed"} /> <span className="font-mono">{c.id}</span> — {c.detail}</li>)}
                 {verify.critic && <li className="text-mute">Critic: {verify.critic.mode} · {verify.critic.issues?.length || 0} issues</li>}
               </ul>
             </details>
           )}
-          {res.artifact_id && <p className="mt-2 text-xs text-mute">Artifact {short(res.artifact_id)} · sha256 {res.artifact_hash?.slice(0, 16)}{res.decision_id ? ` · decision record ${short(res.decision_id)}` : ""}{res.memory_candidates?.length ? ` · ${res.memory_candidates.length} memory candidate(s) for review` : ""}</p>}
+          {res.artifact_id && <p className="mt-3 border-t border-line pt-2 font-mono text-[11px] text-mute">Artifact {short(res.artifact_id)} · sha256 {res.artifact_hash?.slice(0, 16)}{res.decision_id ? ` · decision record ${short(res.decision_id)}` : ""}{res.memory_candidates?.length ? ` · ${res.memory_candidates.length} memory candidate(s) for review` : ""}</p>}
         </Card>
       )}
 
       {res.failure && (
-        <div role="alert" className="rounded-lg border border-bad/40 bg-bad/5 p-3 text-sm">
+        <div role="alert" className="animate-in rounded-xl border border-bad/30 bg-bad/[.06] p-4 text-sm">
           <p className="font-medium text-bad">Task {status}: {res.failure.reason}</p>
           {res.failure.escalation && <>
             <p className="mt-1 text-xs">Attempted: {res.failure.escalation.attempted} · state: {res.failure.escalation.state}</p>
@@ -198,22 +210,23 @@ export function ApprovalCard({ a, onDone }: { a: any; onDone?: () => void }) {
   const ra = a.requested_action || {};
   const im = a.impact || {};
   return (
-    <div className="rounded-lg border-2 border-warn/50 bg-panel p-3" role="region" aria-label="Approval required">
+    <div className="animate-in relative overflow-hidden rounded-xl border border-warn/40 bg-panel p-4 shadow-soft" role="region" aria-label="Approval required">
+      <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-warn" />
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="warn">Approval required</Badge><ActionClass value={a.action_class} />
         <span className="font-mono text-xs">{ra.tool || a.kind}</span>
         <span className="ml-auto text-xs text-mute">expires {ago(a.expires_at)}</span>
       </div>
-      <dl className="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[8rem_1fr]">
+      <dl className="mt-3 grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-[8rem_1fr]">
         <dt className="text-mute">What</dt><dd>{ra.summary}</dd>
         <dt className="text-mute">Why</dt><dd>{a.why}</dd>
         <dt className="text-mute">Impact</dt><dd>{im.amount_inr ? `₹${Number(im.amount_inr).toLocaleString("en-IN")} · ` : ""}{im.external ? "external / irreversible effect" : "internal"}{im.recipients ? ` · recipients ${im.recipients.join(", ")}` : ""}</dd>
         <dt className="text-mute">Reversibility</dt><dd>{a.reversibility}</dd>
         <dt className="text-mute">Provenance</dt><dd className="text-xs">{a.provenance?.requested_by} · plan step {a.provenance?.plan_step} · rules {a.provenance?.policy_rules?.join(", ")}{a.provenance?.influenced_by_untrusted_content ? " · ⚠ influenced by untrusted content" : ""}</dd>
-        {ra.args && <><dt className="text-mute">Arguments</dt><dd><pre className="overflow-x-auto whitespace-pre-wrap rounded bg-bg p-1.5 text-[11px]">{JSON.stringify(ra.args, null, 1)}</pre></dd></>}
+        {ra.args && <><dt className="text-mute">Arguments</dt><dd><pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-line bg-bg-2 p-2 font-mono text-[11px]">{JSON.stringify(ra.args, null, 1)}</pre></dd></>}
       </dl>
-      <input aria-label="Decision note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} className="mt-2 w-full rounded-md border border-line bg-bg px-2 py-1 text-sm" />
-      <div className="mt-2 flex flex-wrap gap-2">
+      <input aria-label="Decision note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} className={cx(inputCls, "mt-3")} />
+      <div className="mt-3 flex flex-wrap gap-2">
         <Button variant="primary" busy={busy === "approve"} onClick={() => decide("approve")}>Approve</Button>
         <Button variant="danger" busy={busy === "reject"} onClick={() => decide("reject")}>Reject</Button>
         {ra.plan && <PlanEditor plan={ra.plan} onApprove={(plan) => decide("modify", { plan })} />}
@@ -228,11 +241,11 @@ function PlanEditor({ plan, onApprove }: { plan: any; onApprove: (p: any) => voi
   const [steps, setSteps] = useState<any[]>(plan.steps);
   if (!open) return <Button onClick={() => setOpen(true)}>Edit plan…</Button>;
   return (
-    <div className="mt-2 w-full space-y-1 rounded border border-line p-2">
+    <div className="mt-2 w-full space-y-1.5 rounded-xl border border-line bg-panel-2 p-3">
       {steps.map((s, i) => (
         <div key={s.id} className="flex items-center gap-2 text-sm">
           <span className="font-mono text-xs">{s.id}</span>
-          <input aria-label={`Purpose of step ${s.id}`} className="flex-1 rounded border border-line bg-bg px-1.5 py-0.5 text-sm" value={s.purpose}
+          <input aria-label={`Purpose of step ${s.id}`} className={cx(inputCls, "flex-1 py-1")} value={s.purpose}
             onChange={(e) => setSteps(steps.map((x, j) => (j === i ? { ...x, purpose: e.target.value } : x)))} />
           {s.kind !== "draft" && s.kind !== "verify" && <Button variant="ghost" onClick={() => setSteps(steps.filter((_, j) => j !== i).map((x) => ({ ...x, depends_on: x.depends_on.filter((d: string) => d !== s.id) })))}>Remove</Button>}
         </div>
@@ -249,7 +262,7 @@ function Trace({ taskId, events }: { taskId: string; events: Ev[] }) {
       {!tr.data ? <Skeleton /> : (
         <div className="space-y-3 text-xs">
           <div>
-            <p className="font-medium">Spans ({tr.data.spans.length})</p>
+            <p className="font-semibold">Spans ({tr.data.spans.length})</p>
             <ul className="mt-1 space-y-0.5 font-mono">{tr.data.spans.map((s: any) => <li key={s.span_id}><Status value={s.status} /> {s.name} <span className="text-mute">{s.duration_ms}ms · trace {s.trace_id.slice(0, 8)}</span></li>)}</ul>
           </div>
           <div>

@@ -37,7 +37,7 @@ export default function ProjectWorkspace({ params }: { params: Promise<{ id: str
                 {COLUMNS.map(([label, sts]) => (
                   <div key={label} className="rounded-md bg-bg p-2"><p className="mb-2 text-xs font-medium text-mute">{label}</p>
                     {x.tasks.filter((t: any) => (sts as readonly string[]).includes(t.status)).map((t: any) => (
-                      <Link key={t.id} href={`/tasks/${t.id}`} className="mb-2 block rounded border border-line bg-panel p-2 text-xs hover:border-accent"><p className="line-clamp-3">{t.goal}</p><p className="mt-1 text-mute">{ago(t.created_at)}</p></Link>))}
+                      <Link key={t.id} href={`/tasks/${t.id}`} className="hover-lift mb-2 block rounded-xl border border-line bg-panel-2 p-3 text-xs"><p className="line-clamp-3">{t.goal}</p><p className="mt-1 text-mute">{ago(t.created_at)}</p></Link>))}
                   </div>
                 ))}
               </div>

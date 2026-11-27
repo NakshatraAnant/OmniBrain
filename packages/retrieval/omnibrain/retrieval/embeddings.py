@@ -65,8 +65,17 @@ class FastEmbedEmbedder:
         return [list(map(float, v)) for v in vecs]
 
 
-@lru_cache
+_load_lock = threading.Lock()
+
+
 def get_embedder() -> Embedder:
+    """Process-wide embedder. Thread-safe: concurrent first calls (startup warm-up + a request) load the model once."""
+    with _load_lock:
+        return _build_embedder()
+
+
+@lru_cache
+def _build_embedder() -> Embedder:
     s = get_settings()
     if s.embedding_provider == "fastembed":
         try:

@@ -31,7 +31,7 @@ Engineering report: [`docs/engineering/FINAL_REPORT.md`](docs/engineering/FINAL_
 | Secrets vault (references only, encrypted) | VERIFIED WORKING | `tests/integration/test_vault.py`, secret scan 0 findings | Cloud secrets manager backend not implemented |
 | Bridge (mTLS, enrolment, approval, capabilities, signing, revocation) | VERIFIED WORKING | `tests/security/test_bridge.py` | — |
 | Backup and restore | VERIFIED WORKING | AT-12; drill 13.9 s vs RTO 4 h | Off-site copies need cloud storage |
-| Web PWA: 19 screens + login/setup | VERIFIED WORKING | E2E 8/8 (journeys A–F, H + all 19 screens), typecheck, lint, build, Vitest 7/7 | WCAG 2.2 AA not audited (no axe run) |
+| Web PWA: 19 screens + login/setup | VERIFIED WORKING | E2E 9/9 (journeys A–F, H, Ctrl+K switcher + all 19 screens), typecheck, lint, build, Vitest 7/7; redesigned UI checked in browser at desktop + mobile, light + dark | WCAG 2.2 AA not audited (no axe run) |
 | Web Push notifications | IMPLEMENTED BUT UNVERIFIED | VAPID keys + subscribe endpoint | Delivery to a real push service not exercised |
 | Object storage | PARTIALLY IMPLEMENTED | local filesystem backend in use | S3 backend needs an AWS account |
 | Model adapters (Anthropic, OpenAI) | BLOCKED BY EXTERNAL DEPENDENCY | mock adapter exercised everywhere | API keys |

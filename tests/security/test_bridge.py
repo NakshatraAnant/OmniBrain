@@ -45,11 +45,16 @@ def device(tmp_path_factory, owner_client):
     enroll = subprocess.Popen([sys.executable, "-m", "omnibrain_bridge.daemon", "enroll", "--api", API, "--token", tok, "--name", "pytest-device",
                                "--folder", str(allowed), "--command", "python", "--no-local-prompt"], env=env, cwd=ROOT,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    for _ in range(60):
+    # Enrolment generates keys and a CSR and calls the API; under a loaded full-suite run it can exceed 30 s, so allow 90 s.
+    for _ in range(180):
         cfg = home / "config.json"
-        if cfg.exists():
+        if cfg.exists() or enroll.poll() is not None:
             break
         time.sleep(0.5)
+    if not (home / "config.json").exists():
+        enroll.kill()
+        out = enroll.communicate(timeout=10)[0]
+        pytest.fail(f"bridge enrolment wrote no config (exit {enroll.returncode}):\n{out[-2000:]}")
     did = json.loads((home / "config.json").read_text())["device_id"]
     # token is single-use
     assert httpx.post(f"{API}/v1/bridge/enroll", json={"token": tok, "name": "x", "csr_pem": "x", "capabilities": {}}).status_code == 403

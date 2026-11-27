@@ -341,9 +341,12 @@ async def put_setting(key: str, body: dict[str, Any], p: Principal = Depends(req
 
 @router.get("/system")
 async def system(p: Principal = Depends(current)) -> dict[str, Any]:
+    import asyncio
+
     from omnibrain.retrieval.embeddings import get_embedder
 
     s = get_settings()
+    embedder = await asyncio.to_thread(get_embedder)  # first call loads the model: never block the event loop on it
     sandbox = {"status": "unreachable"}
     try:
         from omnibrain.tools.sandbox_client import health
@@ -355,7 +358,7 @@ async def system(p: Principal = Depends(current)) -> dict[str, Any]:
         ks = await kill_switch_active(conn, p.tenant_id, None)
         workers = await rows(conn, "SELECT status, count(*) AS n FROM workflow_runs GROUP BY status")
     providers = {k: v.public() for k, v in PROVIDERS.items()}
-    return {"env": s.env, "model": get_router().describe(), "embedding": get_embedder().name, "sandbox": sandbox, "kill_switch_global": ks,
+    return {"env": s.env, "model": get_router().describe(), "embedding": embedder.name, "sandbox": sandbox, "kill_switch_global": ks,
             "workflows": {w["status"]: w["n"] for w in workers}, "web_search": s.web_search_provider, "providers": providers,
             "object_store": s.object_store, "dev_login_enabled": s.dev_login_enabled,
             "push": {"vapid_configured": bool(s.vapid_public_key and s.vapid_private_key)}}

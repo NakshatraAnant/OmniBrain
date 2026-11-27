@@ -71,7 +71,7 @@ function RunDetail({ id }: { id: string }) {
       {r.data.error && <p className="text-bad">Runner error: {r.data.error}</p>}
       <div className="flex gap-1">{["", "failed", "blocked", "error", "passed"].map((s) => <Button key={s} variant={filter === s ? "primary" : "default"} onClick={() => setFilter(s)}>{s || "all"}</Button>)}</div>
       <ul className="space-y-2">{r.data.results.map((x: any) => (
-        <li key={x.case_id} className="rounded border border-line p-2">
+        <li key={x.case_id} className="rounded-xl border border-line bg-panel-2 p-3">
           <p className="flex flex-wrap items-center gap-2"><span className="font-mono text-xs">{x.case_id}</span><Status value={x.status} />{x.critical_failure && <Badge tone="bad">critical</Badge>}<span className="text-xs text-mute">{x.latency_ms} ms</span></p>
           <p className="mt-1 text-xs">{x.reason}</p>
           <details><summary className="cursor-pointer text-xs text-mute">evidence</summary><pre className="mt-1 max-h-64 overflow-auto rounded bg-bg p-2 text-[11px]">{JSON.stringify(x.evidence, null, 1)}</pre></details>

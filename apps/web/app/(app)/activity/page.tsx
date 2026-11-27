@@ -15,9 +15,9 @@ export default function Activity() {
     <div>
       <PageHeader title="Agent Activity" sub="Running now → recent tool calls → anomalies. Streams every 3 s." />
       <div className="mb-3 flex flex-wrap gap-2">
-        <select aria-label="Action class filter" className="rounded-md border border-line bg-bg px-2 py-1 text-sm" value={ac} onChange={(e) => setAc(e.target.value)}>
+        <select aria-label="Action class filter" className="rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-[13px] text-ink outline-none transition hover:border-line-strong focus:border-accent focus:ring-4 focus:ring-accent/15" value={ac} onChange={(e) => setAc(e.target.value)}>
           <option value="">All action classes</option>{["C0", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"].map((c) => <option key={c}>{c}</option>)}</select>
-        <select aria-label="Specialist filter" className="rounded-md border border-line bg-bg px-2 py-1 text-sm" value={sp} onChange={(e) => setSp(e.target.value)}>
+        <select aria-label="Specialist filter" className="rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-[13px] text-ink outline-none transition hover:border-line-strong focus:border-accent focus:ring-4 focus:ring-accent/15" value={sp} onChange={(e) => setSp(e.target.value)}>
           <option value="">All specialists</option>{["orchestrator", "strategy", "growth", "revenue", "finance", "operations", "engineering", "product", "analytics", "people", "negotiation", "research", "legal", "delivery", "critic"].map((s) => <option key={s}>{s}</option>)}</select>
       </div>
       <ErrorCard error={err} />

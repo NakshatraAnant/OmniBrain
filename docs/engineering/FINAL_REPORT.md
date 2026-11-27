@@ -80,6 +80,13 @@ Screens: Command Center · Main Dashboard · Company Workspace · Project Worksp
 Specialist Directory · Agent Activity · Knowledge Library · Memory Centre · Approval Centre · Tool Registry · Integrations ·
 Workflow Builder · Evaluation Dashboard · Audit Log · Cost Dashboard · Settings · User & Permission Management.
 
+Visual design (revised 2026-11-27): a single token-based design system (`app/globals.css`, `tailwind.config.ts`) with light and
+dark themes (applied before first paint, so there's no flash), self-hosted Inter and JetBrains Mono, an icon set
+(`components/icons.tsx`), and a sidebar shell with breadcrumbs, a notifications shortcut and a Ctrl/⌘+K screen switcher (covered by
+an E2E test). Shared components were restyled (cards, stats, badges with status dots, pill tabs, tables, drawers, dialogs, charts with
+gradient fills). Bespoke layouts were built for sign-in (split hero), Command Center (hero composer, starter cards) and the task view
+(lifecycle stepper, plan timeline). The new design was checked by hand in the browser at 1440 × 900 and 375 × 812, in both themes.
+
 Caveat: WCAG 2.2 AA conformance is **IMPLEMENTED BUT UNVERIFIED**. Landmarks, labels, live regions and focus styles are built in,
 but no automated (axe) or manual accessibility audit was run.
 
@@ -103,10 +110,10 @@ Mixed suites (STR-001 2/3, NEG-001 1/2) pass their deterministic cases; their ju
 
 | Command | Total | Passed | Failed | Skipped/blocked |
 |---|---|---|---|---|
-| `pytest tests -v` (unit, integration, acceptance, security) → `reports/pytest_final.txt`; passed on 4 consecutive runs | 77 | 77 | 0 | 0 |
+| `pytest tests -v` (unit, integration, acceptance, security) → `reports/pytest_final.txt` (re-run after the UI redesign and the embedder fix) | 79 | 79 | 0 | 0 |
 | `python -m omnibrain.evals.run --suite all` → `reports/evals_final.txt` (30 suites) | 901 cases | 877 | 7 (ORC-001 misroutes; suite above threshold) | 17 blocked (need live model / judge / answer keys) |
 | `pnpm test` (Vitest) → `reports/web_unit.txt` | 7 | 7 | 0 | 0 |
-| `pnpm e2e` (Playwright) → `reports/e2e_playwright.txt` | 8 | 8 | 0 | 0 |
+| `pnpm e2e` (Playwright) → `reports/e2e_playwright.txt` (incl. Ctrl+K switcher) | 9 | 9 | 0 | 0 |
 | `pnpm typecheck` / `pnpm lint` / `pnpm build` | — | pass | 0 errors | 172 `no-explicit-any` warnings |
 | `python -m omnibrain.core.migrate verify` + fresh-DB bootstrap → `reports/clean_restart.txt` | — | pass | — | — |
 | `python scripts/backup.py drill` → `reports/restore_drill.json` | — | pass (13.9 s vs 4 h RTO) | — | — |
@@ -139,6 +146,12 @@ Defects found and fixed during final verification (all re-verified):
    reached after many runs; the probe now fails the run, and each chaos run uses its own company in the eval tenant.
 8. **Test-side bugs.** Ambiguous Playwright selectors, an upload test that wasn't idempotent, tests that throttled each other
    across back-to-back runs, and a journey E title claiming an edit step that didn't exist (the step was added).
+9. **API froze for ~80 s on the first page after sign-in.** `/v1/system`, which every screen calls, loaded the embedding model
+   synchronously inside the async event loop, so every request on the process waited. The model now warms in a background thread
+   at startup, `/v1/system` resolves it off the loop, and a lock makes concurrent first loads build one instance
+   (`tests/unit/test_embedder_load.py`). Found during browser review of the redesign.
+10. **Content could render faded.** The new entrance animation animated opacity. Where a browser throttles animations, panels
+    stayed semi-transparent. The animation is now motion-only.
 
 ## G. Acceptance criteria (17.22)
 

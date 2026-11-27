@@ -131,7 +131,7 @@ function Settings() {
             <Card title="Devices">
               <Loadable state={devices} what="Devices" empty={(d) => (d.length === 0 ? <p className="text-sm text-mute">No devices enrolled.</p> : null)}>
                 {(d) => <ul className="space-y-2 text-sm">{d.map((x) => (
-                  <li key={x.id} className="rounded border border-line p-2"><p className="flex flex-wrap items-center gap-2 font-medium">{x.name} <Status value={x.status} /> <span className="font-mono text-[11px] text-mute">{x.cert_fingerprint?.slice(0, 16)}</span></p>
+                  <li key={x.id} className="rounded-xl border border-line bg-panel-2 p-3"><p className="flex flex-wrap items-center gap-2 font-medium">{x.name} <Status value={x.status} /> <span className="font-mono text-[11px] text-mute">{x.cert_fingerprint?.slice(0, 16)}</span></p>
                     <p className="text-xs text-mute">Folders: {x.capabilities.folders.join(", ") || "—"} · Commands: {x.capabilities.commands.join(", ") || "—"} · local prompt {String(x.capabilities.require_local_prompt)}</p>
                     <p className="text-xs text-mute">Last seen {dt(x.last_seen_at)} · {x.tasks} tasks</p>
                     <div className="mt-1 flex gap-2">

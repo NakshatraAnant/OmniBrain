@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -15,6 +16,7 @@ from omnibrain.core.db import dispose_engines, system_tx
 from omnibrain.core.errors import OmnibrainError
 from omnibrain.observability.logging import configure, get_logger, log, request_id_var
 from omnibrain.observability.tracing import init_tracing, tracer
+from omnibrain.retrieval.embeddings import get_embedder
 from sqlalchemy import text
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -42,7 +44,11 @@ async def lifespan(app: FastAPI):  # noqa: ANN201
     s = get_settings()
     configure(s.log_level)
     init_tracing(f"{s.service_name}-api", s.otel_exporter_endpoint)
+    # Load the embedding model off the event loop at startup. Loading it lazily inside a request blocked every other
+    # request on this process until the ONNX model was ready (observed: ~80 s stall on the first page after sign-in).
+    warm = asyncio.create_task(asyncio.to_thread(get_embedder))
     yield
+    warm.cancel()
     await dispose_engines()
 
 

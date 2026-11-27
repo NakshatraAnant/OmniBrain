@@ -147,6 +147,17 @@ test("H — cost control: budget set → usage visible → exhaustion halts", as
   await expect(page.getByText(/budget_exhausted/).first()).toBeVisible();
 });
 
+test("Quick switcher: Ctrl+K finds a screen and navigates to it", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog", { name: "Go to screen" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByLabel("Search screens").fill("audit");
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/audit");
+  await expect(page.getByRole("heading", { level: 1, name: "Audit Log" })).toBeVisible();
+});
+
 test("All 19 screens render without errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
