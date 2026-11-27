@@ -24,8 +24,10 @@ jobs:
         run: pip install --no-deps -r requirements.linux.lock && pip install -r apps/sandbox/requirements.txt && python scripts/dev_paths.py
       - name: Database roles
         run: POSTGRES_USER=postgres POSTGRES_DB=postgres PGHOST=localhost bash infra/db/init/00_roles.sh
-      - name: Lint & types
-        run: ruff check packages apps scripts tests && mypy packages/core packages/policy || true
+      - name: Lint (blocking)
+        run: ruff check packages apps scripts tests
+      - name: Types (advisory)
+        run: mypy packages/core packages/policy || true
       - name: Migrations up/down/up
         run: python -m omnibrain.core.migrate verify && python -m omnibrain.core.migrate up
       - name: Secrets & seed

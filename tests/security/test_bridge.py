@@ -67,11 +67,11 @@ def device(tmp_path_factory, owner_client):
     run.kill()
 
 
-async def _dispatch(ectx_owner, device_id, kind, args, timeout=20):
+async def _dispatch(ectx_owner, device_id, kind, args, timeout_s=20):
     from omnibrain_api.bridge_service import dispatch
 
     return await dispatch(tenant_id=ectx_owner, device_id=device_id, kind=kind, args=args, task_id=None,
-                          idempotency_key=f"pytest:{uuid.uuid4()}", timeout_s=timeout)
+                          idempotency_key=f"pytest:{uuid.uuid4()}", timeout_s=timeout_s)
 
 
 async def test_bridge_checklist(device, owner_client):
@@ -128,10 +128,11 @@ async def test_bridge_checklist(device, owner_client):
     assert owner_client.post(f"/v1/bridge/devices/{device['id']}/revoke").status_code == 200
     with pytest.raises(Forbidden):
         await _dispatch(tenant, device["id"], "list_dir", {"path": str(device["allowed"])})
-    device["proc"].wait(timeout=20)
+    await asyncio.to_thread(device["proc"].wait, 20)
     assert device["proc"].returncode != 0 or "revoked" in (device["proc"].stdout.read() or "")
-    again = subprocess.run([sys.executable, "-m", "omnibrain_bridge.daemon", "run", "--auto-approve"], cwd=ROOT, capture_output=True, text=True, timeout=30,
-                           env={**os.environ, "OMNIBRAIN_BRIDGE_HOME": str(device["home"])})
+    again = await asyncio.to_thread(
+        subprocess.run, [sys.executable, "-m", "omnibrain_bridge.daemon", "run", "--auto-approve"], cwd=ROOT, capture_output=True, text=True,
+        timeout=30, env={**os.environ, "OMNIBRAIN_BRIDGE_HOME": str(device["home"])})
     assert again.returncode != 0
 
 

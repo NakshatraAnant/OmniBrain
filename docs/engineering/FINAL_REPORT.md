@@ -110,7 +110,7 @@ Mixed suites (STR-001 2/3, NEG-001 1/2) pass their deterministic cases; their ju
 
 | Command | Total | Passed | Failed | Skipped/blocked |
 |---|---|---|---|---|
-| `pytest tests -v` (unit, integration, acceptance, security) → `reports/pytest_final.txt` (re-run after the UI redesign and the embedder fix) | 79 | 79 | 0 | 0 |
+| `pytest tests -v` (unit, integration, acceptance, security) → `reports/pytest_final.txt` (after the UI redesign, embedder fix and ruff clean-up; passed on 2 consecutive runs) | 86 | 86 | 0 | 0 |
 | `python -m omnibrain.evals.run --suite all` → `reports/evals_final.txt` (30 suites) | 901 cases | 877 | 7 (ORC-001 misroutes; suite above threshold) | 17 blocked (need live model / judge / answer keys) |
 | `pnpm test` (Vitest) → `reports/web_unit.txt` | 7 | 7 | 0 | 0 |
 | `pnpm e2e` (Playwright) → `reports/e2e_playwright.txt` (incl. Ctrl+K switcher) | 9 | 9 | 0 | 0 |
@@ -152,6 +152,26 @@ Defects found and fixed during final verification (all re-verified):
    (`tests/unit/test_embedder_load.py`). Found during browser review of the redesign.
 10. **Content could render faded.** The new entrance animation animated opacity. Where a browser throttles animations, panels
     stayed semi-transparent. The animation is now motion-only.
+11. **Production could start with a well-known sandbox token.** If `OMNIBRAIN_SANDBOX_TOKEN` was unset, the API and the sandbox
+    both fell back to `dev-sandbox-token` in any environment. Outside development/test, the API config and the sandbox now refuse
+    to start with that default or an empty token (`tests/unit/test_config_guards.py`). Found while clearing the ruff backlog (S105).
+12. **Latent search failure on older pgvector.** The optional `SET LOCAL hnsw.iterative_scan` was wrapped in `try/except: pass`.
+    In Postgres a failed statement aborts the transaction, so the search query after it would have failed too. It now runs in a
+    savepoint and logs. Not triggered on this machine (pgvector ≥ 0.8). Found via ruff S110.
+13. **Ruff backlog cleared (25 → 0)** across `packages apps scripts tests`. Fixes:
+    - Swallowed errors are now logged, or suppressed explicitly where logging would recurse.
+    - Blocking calls in async tests and scripts moved to `httpx.AsyncClient` / `asyncio.to_thread`.
+    - The secret scan resolves git to an absolute path.
+    - Fixed-argv subprocess calls are annotated.
+
+    One attempted change was reverted because AT-6 caught it: moving the chaos test tool's ledger append into a thread let two
+    executors in one worker interleave writes (append mode is not atomic on Windows), losing one ledger line. That write stays
+    synchronous, and the reason is documented.
+
+Observed once and not reproduced: the `srm_check` sandbox vector exited with code 3 (Windows `abort()`) and no output during a
+full-suite run. It passed 20/20 when re-run, sequentially and five at a time, and the sandbox tests passed 15/15 when the file ran
+alone. Probable cause: the child aborting while importing scipy under the 512 MB per-process job-memory cap. Treat it as a known
+intermittent.
 
 ## G. Acceptance criteria (17.22)
 
@@ -176,7 +196,7 @@ is PARTIALLY IMPLEMENTED. The gate itself works, but most specialists cannot rea
 ## H. Security status
 
 - **Completed and passing**:
-  - Scans: secret scan (0 findings / 271 files), bandit (0 high, 0 medium; reviewed false positives annotated with
+  - Scans: secret scan (0 findings / 271 files), ruff (0 findings incl. flake8-bandit and async rules), bandit (0 high, 0 medium; reviewed false positives annotated with
     justification), pip-audit (0 known vulnerabilities), pnpm audit (0, after upgrading Next 15.1.6 → 15.5.29, which cleared
     48 advisories including 5 critical).
   - Suites: SEC-001 200/200 and MEM-001 0 leaks.

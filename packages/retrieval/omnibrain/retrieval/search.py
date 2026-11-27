@@ -4,6 +4,7 @@ scope and freshness. Scope filters are SQL parameters (company/project) AND enfo
 
 from __future__ import annotations
 
+import logging
 import re
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
@@ -15,6 +16,8 @@ from omnibrain.observability.tracing import span
 from sqlalchemy import text
 
 from .embeddings import get_embedder, to_pgvector
+
+log = logging.getLogger("omnibrain.retrieval")
 
 RRF_K = 60
 _STOP = set("a an the of for and to in on is are was were be by with at or as what which who how does do did this that from "
@@ -123,10 +126,13 @@ async def search(*, tenant_id: str, query: str, company_id: str | None, project_
         FROM fused f JOIN chunks c ON c.id = f.id ORDER BY f.rrf DESC LIMIT 40"""  # nosec B608
         async with tenant_tx(tenant_id, company_scope) as conn:
             await conn.execute(text("SET LOCAL hnsw.ef_search = 200"))
+            # pgvector < 0.8 has no iterative scans (ef_search still applies). A failed statement aborts the whole Postgres
+            # transaction, so try it inside a savepoint; swallowing the error alone would break the search query below.
             try:
-                await conn.execute(text("SET LOCAL hnsw.iterative_scan = relaxed_order"))
-            except Exception:  # noqa: BLE001 - pgvector < 0.8 has no iterative scans; ef_search mitigation still applies
-                pass
+                async with conn.begin_nested():
+                    await conn.execute(text("SET LOCAL hnsw.iterative_scan = relaxed_order"))
+            except Exception as e:  # noqa: BLE001
+                log.debug("hnsw.iterative_scan unavailable: %s", e)
             rows = (await conn.execute(text(sql), params)).all()
         now = datetime.now(UTC)
         hits = []

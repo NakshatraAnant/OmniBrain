@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import sys
@@ -22,15 +23,14 @@ class JsonFormatter(logging.Formatter):
             "logger": record.name,
             "msg": redact_text(record.getMessage()),
         }
-        try:
+        # Tracing is optional here, and this runs inside the log formatter, where logging a failure would recurse.
+        with contextlib.suppress(Exception):
             from opentelemetry import trace
 
             ctx = trace.get_current_span().get_span_context()
             if ctx.is_valid:
                 payload["trace_id"] = format(ctx.trace_id, "032x")
                 payload["span_id"] = format(ctx.span_id, "016x")
-        except Exception:  # noqa: BLE001 - tracing optional in logging path
-            pass
         if rid := request_id_var.get():
             payload["request_id"] = rid
         if tid := task_id_var.get():

@@ -4,11 +4,13 @@ git-ignored paths (.env, data/, .venv, node_modules). Exit 1 if a likely secret 
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+GIT = shutil.which("git") or "git"  # resolved to an absolute path when available
 RULES = {
     "anthropic_key": re.compile(r"sk-ant-[A-Za-z0-9_\-]{20,}"),
     "openai_key": re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9]{32,}"),
@@ -21,7 +23,7 @@ RULES = {
 
 
 def files() -> list[Path]:
-    out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    out = subprocess.run([GIT, "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True).stdout  # noqa: S603 - fixed argv
     return [ROOT / p for p in out.splitlines() if not p.endswith((".docx", ".png", ".lock", ".svg"))]
 
 

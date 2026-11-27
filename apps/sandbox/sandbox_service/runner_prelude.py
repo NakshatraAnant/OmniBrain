@@ -3,6 +3,7 @@
 # outside the per-run working directory / interpreter install. In production the container boundary
 # (no network namespace egress, read-only rootfs, seccomp, gVisor) is the primary control; this hook is the
 # secondary control and the only one available in the Windows dev process sandbox.
+import contextlib
 import json
 import os
 import sys
@@ -57,10 +58,8 @@ _PRELOAD = ("math", "statistics", "decimal", "fractions", "json", "csv", "dateti
 for _m in _PRELOAD:
     __import__(_m)
 for _m in ("numpy",):
-    try:
+    with contextlib.suppress(Exception):  # optional: preload if it imports cleanly (a broken DLL raises OSError, not ImportError)
         __import__(_m)
-    except Exception:  # noqa: BLE001 - optional libraries
-        pass
 
 sys.addaudithook(_hook)
 os.chdir(_WORKDIR)

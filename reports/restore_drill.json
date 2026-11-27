@@ -1,10 +1,10 @@
 {
  "ok": true,
- "backup_file": "backups\\omnibrain-20261127T164357Z.dump",
- "backup_bytes": 20670688,
- "backup_s": 5.02,
- "restore_s": 9.8,
- "total_s": 20.55,
+ "backup_file": "backups\\omnibrain-20261127T170856Z.dump",
+ "backup_bytes": 21074521,
+ "backup_s": 4.89,
+ "restore_s": 9.23,
+ "total_s": 19.81,
  "rto_target_s": 14400,
  "within_rto": true,
  "schema_version": {
@@ -13,31 +13,31 @@
  },
  "row_counts": {
   "tenants": 2,
-  "users": 73,
-  "companies": 19,
+  "users": 93,
+  "companies": 26,
   "projects": 3,
-  "tasks": 1907,
-  "approvals": 79,
-  "documents": 231,
-  "chunks": 1973,
+  "tasks": 1931,
+  "approvals": 87,
+  "documents": 235,
+  "chunks": 1977,
   "memory_items": 28,
   "decisions": 10,
-  "tool_calls": 4813,
-  "cost_events": 3834,
-  "audit_events": 7976,
-  "eval_runs": 153
+  "tool_calls": 5011,
+  "cost_events": 3862,
+  "audit_events": 8324,
+  "eval_runs": 157
  },
  "count_mismatches": {},
  "audit_chains": {
   "b9821168-06b4-49b7-8fea-ce278530eac9": {
    "ok": true,
-   "checked": 433
+   "checked": 449
   },
   "b5cf349c-74e6-474d-94fc-6583350b706f": {
    "ok": true,
-   "checked": 7543
+   "checked": 7875
   }
  },
  "pg_restore_warnings": 4,
- "at": "2026-11-27T16:44:18.255545+00:00"
+ "at": "2026-11-27T17:09:15.834120+00:00"
 }

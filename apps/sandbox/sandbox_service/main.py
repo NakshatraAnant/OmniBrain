@@ -14,7 +14,10 @@ from pydantic import BaseModel, Field
 from .executor import ExecRequest, execute
 
 app = FastAPI(title="OMNIBRAIN Sandbox", version="2.0.0", docs_url=None, redoc_url=None)
-_TOKEN = os.environ.get("OMNIBRAIN_SANDBOX_TOKEN", "dev-sandbox-token")
+_DEV_TOKEN = "dev-sandbox-token"  # noqa: S105  # nosec B105 - local-only default, refused outside development/test below
+_TOKEN = os.environ.get("OMNIBRAIN_SANDBOX_TOKEN") or _DEV_TOKEN
+if _TOKEN == _DEV_TOKEN and os.environ.get("OMNIBRAIN_ENV", "development") not in ("development", "test"):
+    raise RuntimeError("OMNIBRAIN_SANDBOX_TOKEN must be set outside development/test (run scripts/gen_secrets.py)")
 _SEM = asyncio.Semaphore(int(os.environ.get("OMNIBRAIN_SANDBOX_CONCURRENCY", "4")))
 
 

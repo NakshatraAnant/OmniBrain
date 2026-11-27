@@ -58,13 +58,14 @@ def main() -> None:
 
     pgdata = ROOT / "data" / "pg"
     if pgdata.exists() and (TOOLCHAIN / ("pg_ctl.exe" if os.name == "nt" else "pg_ctl")).exists():
-        subprocess.run([str(TOOLCHAIN / "pg_ctl"), "-D", str(pgdata), "-l", str(ROOT / "data" / "pg.log"), "status"], capture_output=True)
-        st = subprocess.run([str(TOOLCHAIN / "pg_isready"), "-h", "localhost", "-p", "5432"], capture_output=True)
+        # fixed argv: absolute paths into the project-local toolchain, no user input
+        subprocess.run([str(TOOLCHAIN / "pg_ctl"), "-D", str(pgdata), "-l", str(ROOT / "data" / "pg.log"), "status"], capture_output=True)  # noqa: S603
+        st = subprocess.run([str(TOOLCHAIN / "pg_isready"), "-h", "localhost", "-p", "5432"], capture_output=True)  # noqa: S603
         if st.returncode != 0:
             subprocess.Popen([str(TOOLCHAIN / "pg_ctl"), "-D", str(pgdata), "-l", str(ROOT / "data" / "pg.log"), "start"])  # noqa: S603
             time.sleep(4)
         print("  OK postgres (project-local cluster)")
-    subprocess.run([py, "-m", "omnibrain.core.migrate", "up"], cwd=ROOT, env=env, check=True)
+    subprocess.run([py, "-m", "omnibrain.core.migrate", "up"], cwd=ROOT, env=env, check=True)  # noqa: S603 - fixed argv
 
     def start(name: str, args: list[str], cwd: Path = ROOT, extra: dict[str, str] | None = None) -> None:
         f = (logs / f"{name}.log").open("ab")

@@ -14,7 +14,7 @@ Last updated: 2026-11-27 (session 2, final verification). Read this, then `NEXT_
 
 ## Phases 0–7: state
 All eight phases were executed. Final verification run (2026-11-27):
-- pytest: 79 tests (unit + integration + acceptance AT-1..AT-12 + security): all passed, none skipped (77 passed on 4 consecutive runs in session 2; 79/79 after session 3) (`reports/pytest_final.txt`).
+- pytest: 86 tests (unit + integration + acceptance AT-1..AT-12 + security): all passed, none skipped, on 2 consecutive runs after session 3 (`reports/pytest_final.txt`).
 - Evals: `reports/evals_final.txt` (mock mode). Core gates pass: smoke, retrieval, SEC-001, MEM-001, ORC-001, REL-001.
   Judgement-graded specialist suites are BLOCKED (need live model + judge + answer keys), never counted as passes.
 - Web: typecheck, lint (real Next rules now active), Vitest 7/7, `next build`, Playwright 9/9 (`reports/e2e_playwright.txt`).
@@ -43,6 +43,10 @@ All eight phases were executed. Final verification run (2026-11-27):
   thread at startup; `get_embedder()` is lock-protected.
 - Test robustness: the bridge fixture failed once in a loaded full-suite run because enrolment took more than 30 s. It passed
   alone in 15 s. The wait is now 90 s, and the fixture fails with the enrol process's output instead of a bare FileNotFoundError.
+- Ruff backlog 25 → 0. Two real defects were fixed along the way (FINAL_REPORT section F, items 11–13):
+  - The sandbox token is refused outside dev when it is the default or empty.
+  - The pgvector `SET LOCAL` now runs in a savepoint.
+  - Leave the chaos test-tool ledger append synchronous; AT-6 lost a line when it was moved to a thread.
 - Dev server note: `scripts/dev.py` runs `next dev`, so each screen compiles on its first visit (a few seconds); later visits are fast.
 
 ## Not done

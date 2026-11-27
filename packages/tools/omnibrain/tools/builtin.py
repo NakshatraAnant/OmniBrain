@@ -247,10 +247,12 @@ async def _test_side_effect(ctx: ToolContext, args: dict[str, Any]) -> dict[str,
     import asyncio
 
     path = Path(os.environ.get("OMNIBRAIN_TEST_SIDE_EFFECT_FILE", str(REPO_ROOT / "data" / "test_side_effects.jsonl")))
-    path.parent.mkdir(parents=True, exist_ok=True)
     if args.get("sleep_s"):
         await asyncio.sleep(float(args["sleep_s"]))
-    with path.open("a", encoding="utf-8") as f:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Deliberately synchronous: the event loop serialises appends from this worker's executors. Appending from threads lost a
+    # ledger line under AT-6 (append mode is not atomic on Windows), which reads as a "missing side effect". Test-only tool.
+    with path.open("a", encoding="utf-8") as f:  # noqa: ASYNC230
         f.write(json.dumps({"key": ctx.idempotency_key, "label": args.get("label")}) + "\n")
     return {"written": True, "external_id": hashlib.sha256(ctx.idempotency_key.encode()).hexdigest()[:12]}
 

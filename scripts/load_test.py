@@ -162,17 +162,18 @@ async def main() -> None:
         # the dev worker is pinned to the owner tenant (.env OMNIBRAIN_WORKER_TENANT); run a dedicated eval-tenant worker
         tenant = (await c.get("/v1/auth/me")).json()["tenant_id"]
         env = {**os.environ, "OMNIBRAIN_WORKER_TENANT": tenant, "OMNIBRAIN_WORKER_MAINTENANCE": "0", "OMNIBRAIN_LOG_LEVEL": "WARNING"}
-        worker = subprocess.Popen([sys.executable, "-m", "omnibrain_worker.main"], cwd=ROOT, env=env,  # noqa: S603 - fixed argv
-                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        worker = await asyncio.to_thread(
+            subprocess.Popen, [sys.executable, "-m", "omnibrain_worker.main"], cwd=ROOT, env=env,  # noqa: S603 - fixed argv
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             res = await pipeline(c, csrf, company, a.tasks)
         finally:
             worker.terminate()
-            worker.wait(timeout=20)
+            await asyncio.to_thread(worker.wait, 20)
         result["task_pipeline"] = res
         print(f"pipeline  {res['finished']}/{res['tasks']} finished {res['outcomes']}  submit p95 {res['submit_p95_ms']} ms  "
               f"completion p50 {res['completion_p50_ms']} ms  p95 {res['completion_p95_ms']} ms  {res['tasks_per_min']} tasks/min")
-    Path(a.out).write_text(json.dumps(result, indent=2), encoding="utf-8")
+    await asyncio.to_thread(Path(a.out).write_text, json.dumps(result, indent=2), encoding="utf-8")
     print(f"wrote {a.out}")
 
 

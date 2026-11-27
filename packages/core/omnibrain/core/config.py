@@ -5,10 +5,12 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
+# Well-known local-only default. Accepted only when env is development/test; see Settings._no_dev_secrets_outside_dev.
+DEV_SANDBOX_TOKEN = "dev-sandbox-token"  # noqa: S105  # nosec B105
 
 
 class Settings(BaseSettings):
@@ -60,7 +62,7 @@ class Settings(BaseSettings):
 
     # Sandbox
     sandbox_url: str = "http://localhost:8100"
-    sandbox_token: str = "dev-sandbox-token"
+    sandbox_token: str = DEV_SANDBOX_TOKEN
 
     # Web research
     web_search_provider: str = "mock"  # mock | brave | tavily
@@ -100,6 +102,12 @@ class Settings(BaseSettings):
     @property
     def dev_login_enabled(self) -> bool:
         return self.dev_login and self.is_dev
+
+    @model_validator(mode="after")
+    def _no_dev_secrets_outside_dev(self) -> Settings:
+        if not self.is_dev and self.sandbox_token in ("", DEV_SANDBOX_TOKEN):
+            raise ValueError("OMNIBRAIN_SANDBOX_TOKEN must be set outside development/test (run scripts/gen_secrets.py)")
+        return self
 
 
 @lru_cache

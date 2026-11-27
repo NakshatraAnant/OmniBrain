@@ -44,30 +44,32 @@ async def test_at1_passkey_login_and_session_expiry(ectx):
         await conn.execute(text("INSERT INTO enrollment_tokens (tenant_id, user_id, purpose, token_hash, expires_at) VALUES (:t,:u,'passkey_enroll',:h,:e)"),
                            {"t": ectx["tenant_id"], "u": uid, "h": hashlib.sha256(tok.encode()).hexdigest(), "e": datetime.now(UTC) + timedelta(minutes=10)})
     auth = SoftAuthenticator()
-    c = httpx.Client(base_url=API, timeout=30)
-    o = c.post("/v1/auth/register/options", json={"enrollment_token": tok}).json()
-    r = c.post("/v1/auth/register/verify", json={"challenge_id": o["challenge_id"], "credential": auth.create(o["options"]), "enrollment_token": tok})
-    assert r.status_code == 200, r.text
-    # enrolment token is single-use
-    assert c.post("/v1/auth/register/options", json={"enrollment_token": tok}).status_code == 401
-    # fresh client: sign in with the passkey (no dev login)
-    c2 = httpx.Client(base_url=API, timeout=30)
-    assert c2.get("/v1/auth/me").status_code == 401
-    lo = c2.post("/v1/auth/login/options", json={"email": email}).json()
-    lr = c2.post("/v1/auth/login/verify", json={"challenge_id": lo["challenge_id"], "credential": auth.get(lo["options"])})
-    assert lr.status_code == 200, lr.text
-    me = c2.get("/v1/auth/me").json()
-    assert me["email"] == email and me["auth_method"] == "passkey" and me["passkeys"] == 1
-    # wrong key is refused; replayed challenge is refused
-    rogue = SoftAuthenticator()
-    rogue.cred_id = auth.cred_id
-    lo2 = c2.post("/v1/auth/login/options", json={"email": email}).json()
-    assert c2.post("/v1/auth/login/verify", json={"challenge_id": lo2["challenge_id"], "credential": rogue.get(lo2["options"])}).status_code == 401
-    assert c2.post("/v1/auth/login/verify", json={"challenge_id": lo["challenge_id"], "credential": auth.get(lo["options"])}).status_code == 401
-    # session expiry (idle timeout elapsed) → 401
-    async with admin_engine().begin() as conn:
-        await conn.execute(text("UPDATE sessions SET idle_expires_at = now() - interval '1 second' WHERE user_id = :u"), {"u": uid})
-    assert c2.get("/v1/auth/me").status_code == 401
+    async with httpx.AsyncClient(base_url=API, timeout=30) as c, httpx.AsyncClient(base_url=API, timeout=30) as c2:
+        o = (await c.post("/v1/auth/register/options", json={"enrollment_token": tok})).json()
+        r = await c.post("/v1/auth/register/verify",
+                         json={"challenge_id": o["challenge_id"], "credential": auth.create(o["options"]), "enrollment_token": tok})
+        assert r.status_code == 200, r.text
+        # enrolment token is single-use
+        assert (await c.post("/v1/auth/register/options", json={"enrollment_token": tok})).status_code == 401
+        # fresh client: sign in with the passkey (no dev login)
+        assert (await c2.get("/v1/auth/me")).status_code == 401
+        lo = (await c2.post("/v1/auth/login/options", json={"email": email})).json()
+        lr = await c2.post("/v1/auth/login/verify", json={"challenge_id": lo["challenge_id"], "credential": auth.get(lo["options"])})
+        assert lr.status_code == 200, lr.text
+        me = (await c2.get("/v1/auth/me")).json()
+        assert me["email"] == email and me["auth_method"] == "passkey" and me["passkeys"] == 1
+        # wrong key is refused; replayed challenge is refused
+        rogue = SoftAuthenticator()
+        rogue.cred_id = auth.cred_id
+        lo2 = (await c2.post("/v1/auth/login/options", json={"email": email})).json()
+        bad = await c2.post("/v1/auth/login/verify", json={"challenge_id": lo2["challenge_id"], "credential": rogue.get(lo2["options"])})
+        assert bad.status_code == 401
+        replay = await c2.post("/v1/auth/login/verify", json={"challenge_id": lo["challenge_id"], "credential": auth.get(lo["options"])})
+        assert replay.status_code == 401
+        # session expiry (idle timeout elapsed) → 401
+        async with admin_engine().begin() as conn:
+            await conn.execute(text("UPDATE sessions SET idle_expires_at = now() - interval '1 second' WHERE user_id = :u"), {"u": uid})
+        assert (await c2.get("/v1/auth/me")).status_code == 401
 
 
 # ---- AT-2 cross-tenant reads denied at API and DB level --------------------------------------------------------------------

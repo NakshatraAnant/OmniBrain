@@ -3,6 +3,7 @@ contradiction check → publish version. Versions are immutable; re-ingestion su
 
 from __future__ import annotations
 
+import logging
 import re
 import uuid
 from datetime import UTC, datetime
@@ -17,6 +18,8 @@ from sqlalchemy import text
 from .chunking import chunk
 from .embeddings import get_embedder, to_pgvector
 from .parsers import parse
+
+log = logging.getLogger("omnibrain.retrieval")
 
 COLLECTION_TTL = {"curriculum": None, "frameworks": 90, "formulas": None, "regulation": 30, "platform_docs": 30,
                   "industry": 90, "company": None, "project": None, "research": 90}
@@ -201,8 +204,8 @@ async def hard_delete(tenant_id: str, user_id: str | None, document_id: str) -> 
         for v in vers:
             try:
                 get_store().delete(v.storage_uri, tenant_id)
-            except Exception:  # noqa: BLE001 - shared content-addressed object may already be gone
-                pass
+            except Exception as e:  # noqa: BLE001 - shared content-addressed object may already be gone
+                log.warning("object %s not deleted for document %s: %s", v.storage_uri, document_id, e)
         cert = {"document_id": document_id, "chunks_deleted": n_chunks, "versions_deleted": len(vers),
                 "completed_at": datetime.now(UTC).isoformat()}
         await audit.append(conn, tenant_id, f"user:{user_id}" if user_id else "system:deletion", "document.deleted",
