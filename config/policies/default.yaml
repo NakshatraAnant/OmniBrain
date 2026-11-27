@@ -1,0 +1,64 @@
+# Default autonomy policy (14.8.1). Loaded into the `policies` table as version 1 on seed; edits create new
+# versions (Settings → Policies or PUT /v1/policies). Rules are evaluated by omnibrain.policy.engine in order;
+# the most restrictive outcome wins (deny > require_approval > allow).
+name: default
+version: 1
+defaults:
+  # C3+ require approval by default; C5 is denied outright in v1 (no money-moving connectors, 17.25).
+  class_defaults:
+    C0: allow
+    C1: allow
+    C2: allow
+    C3: require_approval
+    C4: require_approval
+    C5: deny
+    C6: require_approval
+    C7: require_approval
+    C8: require_approval
+  daily_write_limits: {C1: 500, C2: 200}
+  approval_ttl_hours: {C3: 24, C4: 24, C5: 72, C6: 72, C7: 72, C8: 72}
+  anomaly_multiplier: 3
+rules:
+  - id: ads-budget-increase
+    match: {tool: ads.update_budget}
+    allow_if:
+      - "args.delta_pct <= 20"
+      - "args.new_daily_budget_inr <= 10000"
+      - "company.monthly_ads_spent_inr + args.projected_inr <= company.monthly_ads_cap_inr"
+    else: require_approval
+  - id: ads-activation
+    match: {tool: ads.activate_campaign}
+    always: require_approval
+  - id: external-email
+    match: {action_class: C3, channel: email}
+    allow_if:
+      - "args.template_id in company.preapproved_templates"
+      - "args.recipients_count <= 20"
+      - "not task.influenced_by_untrusted_content"
+    else: require_approval
+  - id: untrusted-influence-gate
+    description: Any C3+ action influenced by untrusted content requires approval (14.10 layer 3).
+    match: {min_class: C3}
+    when: ["task.influenced_by_untrusted_content"]
+    then: require_approval
+  - id: payments
+    match: {action_class: C5}
+    always: deny
+    note: "v1: money-moving connectors are out of scope (17.25). Human executes payments."
+  - id: legal-commitments
+    match: {action_class: C6}
+    always: require_approval
+    note: Human executes signatures.
+  - id: production-infra
+    match: {action_class: C7}
+    always: require_approval
+    require_fields: [args.rollback_plan]
+  - id: destructive
+    match: {action_class: C8}
+    always: require_approval
+    require_fields: [args.scope_confirmation]
+  - id: cross-company-action
+    description: Actions affecting another company's data always require approval (14.12).
+    match: {min_class: C1}
+    when: ["args.company_id != task.company_id"]
+    then: require_approval

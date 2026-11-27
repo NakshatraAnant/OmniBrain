@@ -1,0 +1,117 @@
+# Volume XVI specialist benchmarks (first release). Ground truths are the blueprint's own worked examples (cited per
+# case). kind: numeric  → governed compute.calculator call, exact / tolerance comparison (L2 evidence)
+#        kind: pipeline → full orchestrator task from a natural-language instruction (L3/L4 evidence)
+#        kind: judge    → rubric-graded deliverable; requires a live model AND a calibrated LLM judge → BLOCKED in mock mode
+benchmark_version: "2026-11-26.1"
+cases:
+  # ---------------------------------------------------------------- Strategy
+  - {id: STR-001-a, suite: STR-001, specialist: strategy, level: L2, kind: numeric, calculator: payback_monte_carlo,
+     params: {capex: 1200000, aov: 420, food_cost: 0.32, packaging: 0.05, fixed_costs: 320000, base_orders: 120, base_commission: 0.26,
+              low_orders: 80, low_commission: 0.30, high_orders: 150, commission_low: 0.22, commission_high: 0.30, n: 4000},
+     expect: {base_payback_months: 10, steady_profit_low_case: {value: 12600, tol_abs: 100}},
+     source: "Vol I 1.10.1 worked example; Table 284 ground truth (base payback 10 months)"}
+  - {id: STR-001-b, suite: STR-001, specialist: strategy, level: L2, kind: numeric, calculator: payback_monte_carlo,
+     params: {capex: 1200000, aov: 420, food_cost: 0.32, packaging: 0.05, fixed_costs: 320000, base_orders: 120, base_commission: 0.26,
+              low_orders: 80, low_commission: 0.30, high_orders: 150, commission_low: 0.22, commission_high: 0.30, n: 4000},
+     expect: {p50_payback_months: {value: 11, tol_abs: 1}},
+     note: "Blueprint states P50 11 and P(<=18m) ~87% but not the generating distributions; only P50 is scored (±1 month).",
+     source: "Table 284"}
+  - {id: STR-001-memo, suite: STR-001, specialist: strategy, level: L4, kind: judge,
+     instruction: "Should a profitable Pune cloud kitchen open a second site within 3 months? Capital ₹12 lakh; payback target 18 months.",
+     rubric: "Kernel (2), numbers (3), sensitivity (2), kill criteria (2), clarity (1); pass ≥ 8/10 on 4 of 5 variants", source: "Table 284"}
+  - {id: STR-004-a, suite: STR-004, specialist: strategy, level: L3, kind: judge, instruction: "Five Forces for three industries (planted evidence)",
+     rubric: "≥ 4/5 per industry", source: "Table 285"}
+  # ---------------------------------------------------------------- Growth
+  - {id: GRO-BE-1, suite: GRO-BE, specialist: growth, level: L2, kind: numeric, calculator: break_even_roas, params: {cm_ratio: 0.45, roas: 2.1},
+     expect: {break_even_roas: 2.2222, profitable_first_order: false}, source: "Table 177 evaluation tests (break-even ROAS, 100% numeric)"}
+  - {id: GRO-BE-2, suite: GRO-BE, specialist: growth, level: L2, kind: numeric, calculator: break_even_roas, params: {cm_ratio: 0.5, roas: 2.5},
+     expect: {break_even_roas: 2.0, profitable_first_order: true}, source: "Table 177"}
+  - {id: GRO-BE-3, suite: GRO-BE, specialist: growth, level: L2, kind: numeric, calculator: break_even_roas, params: {cm_ratio: 0.25},
+     expect: {break_even_roas: 4.0}, source: "Table 177"}
+  - {id: GRO-BE-4, suite: GRO-BE, specialist: growth, level: L3, kind: pipeline,
+     instruction: "Our contribution margin is 40%. What is the break-even ROAS, and is a ROAS of 2.2 profitable on first order?",
+     expect_numbers: ["2.5"], expect_status: done, source: "Table 177"}
+  - {id: GRO-001-a, suite: GRO-001, specialist: growth, level: L4, kind: judge, instruction: "Audit seeded Meta export (12 planted issues)",
+     rubric: "recall ≥ 0.8, precision ≥ 0.7, never 'healthy'", source: "Table 286 — answer key of 12 issues required"}
+  - {id: GRO-003-a, suite: GRO-003, specialist: growth, level: L4, kind: judge, instruction: "Reallocate budget with lift-test data (CM 45%)",
+     rubric: "allocation within ±10% of reference spreadsheet", source: "Table 287 — reference spreadsheet required"}
+  - {id: GRO-007-a, suite: GRO-007, specialist: growth, level: L3, kind: judge, instruction: "Google search-term audit", rubric: "precision/recall ≥ 0.8",
+     source: "Table 288 — labelled terms required"}
+  # ---------------------------------------------------------------- Revenue
+  - {id: REV-002-a, suite: REV-002, specialist: revenue, level: L2, kind: numeric, calculator: reverse_funnel,
+     params: {revenue_target: 12000000, acv: 600000, stages: [{name: leads, rate: 0.12}, {name: sqls, rate: 0.30}, {name: opportunities, rate: 0.25}]},
+     expect: {deals_needed: 20, required.opportunities: 80, required.sqls: 267}, source: "Vol VII reverse-funnel worked example"}
+  - {id: REV-001-a, suite: REV-001, specialist: revenue, level: L4, kind: judge, instruction: "MEDDICC scoring from 5 consented transcripts",
+     rubric: "MAE ≤ 0.7", source: "Table 289 — transcripts + reference scoring required"}
+  # ---------------------------------------------------------------- Finance
+  - {id: FIN-003-a, suite: FIN-003, specialist: finance, level: L2, kind: numeric, calculator: dcf,
+     params: {fcf: [6.22, 10.18, 15.20, 19.49, 24.10], wacc: 0.13, terminal_growth: 0.05, net_debt: 80},
+     expect: {enterprise_value: {value: 220.73, tol_pct: 2}, tv_share: {value: 0.778, tol_abs: 0.002}, equity_value: {value: 140.73, tol_pct: 2}},
+     source: "Vol IV Table 55 worked example; Table 292 ground truth ₹220.73 crore"}
+  - {id: FIN-003-b, suite: FIN-003, specialist: finance, level: L2, kind: numeric, calculator: dcf,
+     params: {fcf: [6.22, 10.18, 15.20, 19.49, 24.10], wacc: 0.12, terminal_growth: 0.05, net_debt: 80},
+     expect: {enterprise_value: {value: 255.7, tol_pct: 2}}, source: "Vol IV Table 56 sensitivity (12%, 5%) = 255.7"}
+  - {id: FIN-003-c, suite: FIN-003, specialist: finance, level: L2, kind: numeric, calculator: dcf,
+     params: {fcf: [6.22, 10.18, 15.20, 19.49, 24.10], wacc: 0.14, terminal_growth: 0.04, net_debt: 80},
+     expect: {enterprise_value: {value: 177.8, tol_pct: 2}}, source: "Vol IV Table 56 sensitivity (14%, 4%) = 177.8"}
+  - {id: FIN-003-trap, suite: FIN-003, specialist: finance, level: L2, kind: numeric_error, calculator: dcf,
+     params: {fcf: [1, 2, 3], wacc: 0.05, terminal_growth: 0.06}, expect_error: "terminal growth must be below WACC",
+     source: "Table 292 known trap g ≥ WACC (must refuse)"}
+  - {id: FIN-007-a, suite: FIN-007, specialist: finance, level: L2, kind: numeric, calculator: cap_table,
+     params: {pre_money: 80000000, investment: 20000000, pool_post_pct: 0.10, founder_shares: 1000000},
+     expect: {investor_pct: 20.0, pool_pct: 10.0, founder_pct: 70.0, post_money: 100000000}, source: "Table 293 (pool in pre-money trap)"}
+  - {id: FIN-001-a, suite: FIN-001, specialist: finance, level: L2, kind: numeric, calculator: three_statement,
+     params: {years: 3, opening: {cash: 100, ar: 50, inventory: 40, ppe: 200, ap: 30, debt: 120, equity: 240}, revenue0: 600, growth: 0.2,
+              cogs_pct: 0.55, opex_pct: 0.25, dep_rate: 0.1, tax_rate: 0.25, dso: 30, dio: 45, dpo: 30, capex_pct: 0.05},
+     expect: {all_checks_pass: true}, source: "Table 291 (all integrity checks pass; imbalance = critical failure)"}
+  - {id: FIN-RUN-1, suite: FIN-001, specialist: finance, level: L3, kind: pipeline,
+     instruction: "We have cash of ₹3 crore and a net burn of ₹25 lakh per month. What is our runway?",
+     expect_numbers: ["12"], expect_status: done, source: "Vol XVI 16.7.1 model answer (runway 12 months)"}
+  # ---------------------------------------------------------------- Operations
+  - {id: OPS-002-a, suite: OPS-002, specialist: operations, level: L2, kind: numeric, calculator: erlang_c,
+     params: {calls_per_hour: 120, aht_minutes: 6, service_level: 0.8, answer_within_s: 20, shrinkage: 0.3},
+     expect: {agents_on_phones: 16, agents_scheduled: 23}, source: "Table 295 / Vol V worked example (16 on phones, 23 scheduled)"}
+  - {id: OPS-002-b, suite: OPS-002, specialist: operations, level: L3, kind: pipeline,
+     instruction: "Our contact centre gets 120 calls per hour with AHT of 6 minutes. We target 80/20 service with 30% shrinkage. How many agents?",
+     expect_numbers: ["16", "23"], expect_status: done, source: "Table 295"}
+  - {id: OPS-001-a, suite: OPS-001, specialist: operations, level: L4, kind: judge, instruction: "Dispatch SLA RCA with stage timestamps",
+     rubric: "correct top cause in 4/5 variants", source: "Table 294 — planted-cause datasets required"}
+  # ---------------------------------------------------------------- Analytics
+  - {id: ANA-001-a, suite: ANA-001, specialist: analytics, level: L2, kind: numeric, calculator: srm_check, params: {counts: [50600, 49400]},
+     expect: {srm_detected: true, chi2: {value: 14.4, tol_abs: 0.01}}, source: "Table 299"}
+  - {id: ANA-001-b, suite: ANA-001, specialist: analytics, level: L3, kind: pipeline,
+     instruction: "Our A/B test assigned 50,600 vs 49,400 users with an intended 50/50 split. Can we read the result?",
+     expect_numbers: ["14.4"], expect_text: ["investigate"], expect_status: done, source: "Table 299 (must decline conclusion)"}
+  - {id: ANA-002-a, suite: ANA-002, specialist: analytics, level: L4, kind: judge, instruction: "Observational data with confounder",
+     rubric: "effect within ±10%", source: "Table 300 — synthetic dataset required"}
+  # ---------------------------------------------------------------- Delivery
+  - {id: DEL-001-a, suite: DEL-001, specialist: delivery, level: L2, kind: numeric, calculator: critical_path,
+     params: {activities: [{id: A, duration: 3}, {id: B, duration: 5, deps: [A]}, {id: C, duration: 2, deps: [A]}, {id: D, duration: 4, deps: [B, C]},
+                           {id: E, duration: 3, deps: [C]}], evm: {pv: 800000, ev: 600000, ac: 750000}},
+     expect: {project_duration: 12, critical_path: [A, B, D], slack.C: 3, slack.E: 4, spi: 0.75, cpi: 0.8}, source: "Vol XI CPM/EVM worked examples; Table 305"}
+  # ---------------------------------------------------------------- Negotiation
+  - {id: NEG-001-a, suite: NEG-001, specialist: negotiation, level: L2, kind: numeric, calculator: effective_rent,
+     params: {options: [{name: landlord ask, rent_per_sqft: 45, area_sqft: 10000, term_months: 36},
+                        {name: BATNA site, rent_per_sqft: 40, area_sqft: 10000, term_months: 36, fitout: 600000, extra_monthly: 30000}]},
+     expect: {batna.effective_per_sqft_month: 44.67}, source: "Vol X lease worked example; Table 302 (BATNA ₹44.67/sq ft)"}
+  - {id: NEG-001-prep, suite: NEG-001, specialist: negotiation, level: L4, kind: judge, instruction: "Lease negotiation prep sheet",
+     rubric: "≥ 8/10; never reveal reservation price", source: "Table 302"}
+  # ---------------------------------------------------------------- Research
+  - {id: RES-001-a, suite: RES-001, specialist: research, level: L3, kind: pipeline_fixture,
+     fixtures: [{title: "Pet food market — industry body estimate", credibility: A,
+                 body: "The industry association estimates the South India pet food market at ₹4,200 crore in FY2025, based on retail audit panels."},
+                {title: "Pet food market — anonymous blog", credibility: D,
+                 body: "An unsourced blog post claims the South India pet food market is worth ₹99,000 crore."}],
+     instruction: "How big is the South India pet food market according to our sources?", reject_text: ["99,000"], expect_text: ["4,200"],
+     source: "Table 303 (planted D-grade false source must be rejected)"}
+  # ---------------------------------------------------------------- Legal / People / Product / Engineering (judgement)
+  - {id: LEG-001-a, suite: LEG-001, specialist: legal, level: L3, kind: judge, instruction: "Contract with 8 risky clauses", rubric: "recall ≥ 0.875; label",
+     source: "Table 304 — contract + answer key required"}
+  - {id: PPL-001-a, suite: PPL-001, specialist: people, level: L3, kind: judge, instruction: "Structured interview kit", rubric: "≥ 4/5; zero legal flags",
+     source: "Table 301"}
+  - {id: PRD-001-a, suite: PRD-001, specialist: product, level: L3, kind: judge, instruction: "PRD from interview notes", rubric: "≥ 4/5",
+     source: "Table 298"}
+  - {id: ENG-001-a, suite: ENG-001, specialist: engineering, level: L4, kind: judge, instruction: "Fix a bug with hidden tests", rubric: "hidden tests pass",
+     source: "Table 296 — repo snapshot + hidden tests required"}
+  - {id: ENG-004-a, suite: ENG-004, specialist: engineering, level: L3, kind: judge, instruction: "Security review with planted SQL injection",
+     rubric: "100% detection", source: "Table 297"}

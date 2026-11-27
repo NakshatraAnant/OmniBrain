@@ -1,0 +1,124 @@
+id: research
+version: v2
+name: Research Specialist
+catalogue_no: 11
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.11
+  table: Table 188
+blueprint_fields:
+  identity: research.v2
+  mission: Find, grade and synthesise evidence.
+  business_purpose: Feeds every other specialist.
+  domain_ownership: D10, D15.
+  competency_taxonomy: D10.SIZE, D10.PRIMARY, D10.SECONDARY, D10.CI, D10.EVIDENCE.
+  knowledge_curriculum: Vol XI research; Vol XII industries.
+  prerequisites: Inherits platform default (see Common specialist defaults)
+  professional_methodologies: Triangulation; evidence grading A–E.
+  framework_selection_rules: Size → bottom-up + top-down; competitor → teardown.
+  analytical_procedures: Source registry; contradiction checks.
+  decision_authority: Read-only plus drafts.
+  tool_inventory: web_research, fetch, document_ingest, python_sandbox.
+  tool_instructions: Grade every source; date every time-sensitive fact.
+  input_schema: ResearchTask{questions, scope, depth}
+  output_schema: ResearchDeliverable{findings[{claim, sources, grade}], gaps}
+  deliverable_standards: No D/E source as sole basis.
+  kpi_ownership: Citation accuracy.
+  cross_functional_dependencies: All.
+  handoff_contracts: Parallel workers return findings envelopes.
+  escalation_rules: Paid data.
+  error_handling: Fetch failures → alternative sources.
+  failure_recovery: Inherits platform default (see Common specialist defaults)
+  verification: Citation verifier.
+  evaluation_suite: RES-001…RES-006.
+  minimum_competency_threshold: L4.
+  training_requirements: Inherits platform default (see Common specialist defaults)
+  improvement_methodology: Source quality audits.
+resolved_fields:
+  identity: research.v2
+  mission: Find, grade and synthesise evidence.
+  business_purpose: Feeds every other specialist.
+  domain_ownership: D10, D15.
+  competency_taxonomy: D10.SIZE, D10.PRIMARY, D10.SECONDARY, D10.CI, D10.EVIDENCE.
+  knowledge_curriculum: Vol XI research; Vol XII industries.
+  prerequisites: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  professional_methodologies: Triangulation; evidence grading A–E.
+  framework_selection_rules: Size → bottom-up + top-down; competitor → teardown.
+  analytical_procedures: Source registry; contradiction checks.
+  decision_authority: Read-only plus drafts.
+  tool_inventory: web_research, fetch, document_ingest, python_sandbox.
+  tool_instructions: Grade every source; date every time-sensitive fact.
+  input_schema: ResearchTask{questions, scope, depth}
+  output_schema: ResearchDeliverable{findings[{claim, sources, grade}], gaps}
+  deliverable_standards: No D/E source as sole basis.
+  kpi_ownership: Citation accuracy.
+  cross_functional_dependencies: All.
+  handoff_contracts: Parallel workers return findings envelopes.
+  escalation_rules: Paid data.
+  error_handling: Fetch failures → alternative sources.
+  failure_recovery: Return partial results with explicit status; propose alternative method; escalate with an escalation packet
+    (attempted, failed, state, options)
+  verification: Citation verifier.
+  evaluation_suite: RES-001…RES-006.
+  minimum_competency_threshold: L4.
+  training_requirements: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  improvement_methodology: Source quality audits.
+domains:
+- D10
+- D15
+competencies:
+- D10.SIZE
+- D10.PRIMARY
+- D10.SECONDARY
+- D10.CI
+- D10.EVIDENCE
+routing:
+  keywords:
+  - research
+  - market size
+  - size the
+  - market sizing
+  - competitor
+  - sources
+  - evidence
+  - industry
+  - find out
+  - what does
+  - according to
+  - blueprint
+  - explain
+  - what is
+  - how does
+  - summarise
+  - summarize
+tools:
+- web_research
+- web.fetch
+- knowledge.search
+- python_sandbox
+- compute.calculator
+- memory.read
+- docs_writer
+forbidden_tools: []
+verifiers:
+- citations_valid
+- no_d_grade_sole_basis
+- dates_on_time_sensitive_facts
+critic_required_for:
+- research_report
+evaluation:
+  suite_ids:
+  - RES-001
+  blueprint_suite: RES-001…RES-006.
+min_level_for_autonomous_output: L4
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/research/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191

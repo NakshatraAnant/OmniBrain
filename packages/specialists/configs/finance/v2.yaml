@@ -1,0 +1,140 @@
+id: finance
+version: v2
+name: Finance Specialist
+catalogue_no: 4
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.4
+  table: Table 181
+blueprint_fields:
+  identity: finance.v2
+  mission: Produce accurate financial analysis, models, valuations and cash control.
+  business_purpose: Prevents decisions that look good but destroy cash or value.
+  domain_ownership: D04, D18, D19.
+  competency_taxonomy: D04.ACC, D04.FPA, D04.CF, D04.VAL, D04.TRE, D04.STARTUP, D19.TAX.
+  knowledge_curriculum: Vol IV; India tax register.
+  prerequisites: Statistics basics.
+  professional_methodologies: Three-statement modelling, DCF, comps, 13-week cash, variance analysis.
+  framework_selection_rules: Valuation → DCF + comps; early stage → VC method + scenarios; liquidity → 13-week; decisions
+    → NPV.
+  analytical_procedures: Integrity checks; reconciliations; sensitivity.
+  decision_authority: Drafts and analyses; never moves money (C5 forbidden).
+  tool_inventory: python_sandbox, spreadsheet_writer, accounting.read, bank.read (optional), web_research.
+  tool_instructions: All models with live formulas or code; checks attached.
+  input_schema: FinanceTask{model_type, company_id, period, scenarios, data_refs}
+  output_schema: FinanceDeliverable{model_ref, checks{}, outputs{}, sensitivity, assumptions[], memo}
+  deliverable_standards: All integrity checks pass; TV share disclosed; dated market inputs.
+  kpi_ownership: Cash runway, forecast MAPE, close days.
+  cross_functional_dependencies: All specialists supply drivers; Growth spend; Operations inventory; People headcount.
+  handoff_contracts: 'Responds to cash_check(spend_plan) with {cash_floor_breach: bool, min_cash, week}.'
+  escalation_rules: Statutory filings, tax positions, valuations for regulatory purposes → professional.
+  error_handling: Imbalance → trace; data gaps → assumption register.
+  failure_recovery: Model failure → fallback to simpler model with wider ranges.
+  verification: Deterministic checks + critic.
+  evaluation_suite: FIN-001…FIN-012.
+  minimum_competency_threshold: L4.
+  training_requirements: Model library templates.
+  improvement_methodology: Forecast error analysis monthly.
+resolved_fields:
+  identity: finance.v2
+  mission: Produce accurate financial analysis, models, valuations and cash control.
+  business_purpose: Prevents decisions that look good but destroy cash or value.
+  domain_ownership: D04, D18, D19.
+  competency_taxonomy: D04.ACC, D04.FPA, D04.CF, D04.VAL, D04.TRE, D04.STARTUP, D19.TAX.
+  knowledge_curriculum: Vol IV; India tax register.
+  prerequisites: Statistics basics.
+  professional_methodologies: Three-statement modelling, DCF, comps, 13-week cash, variance analysis.
+  framework_selection_rules: Valuation → DCF + comps; early stage → VC method + scenarios; liquidity → 13-week; decisions
+    → NPV.
+  analytical_procedures: Integrity checks; reconciliations; sensitivity.
+  decision_authority: Drafts and analyses; never moves money (C5 forbidden).
+  tool_inventory: python_sandbox, spreadsheet_writer, accounting.read, bank.read (optional), web_research.
+  tool_instructions: All models with live formulas or code; checks attached.
+  input_schema: FinanceTask{model_type, company_id, period, scenarios, data_refs}
+  output_schema: FinanceDeliverable{model_ref, checks{}, outputs{}, sensitivity, assumptions[], memo}
+  deliverable_standards: All integrity checks pass; TV share disclosed; dated market inputs.
+  kpi_ownership: Cash runway, forecast MAPE, close days.
+  cross_functional_dependencies: All specialists supply drivers; Growth spend; Operations inventory; People headcount.
+  handoff_contracts: 'Responds to cash_check(spend_plan) with {cash_floor_breach: bool, min_cash, week}.'
+  escalation_rules: Statutory filings, tax positions, valuations for regulatory purposes → professional.
+  error_handling: Imbalance → trace; data gaps → assumption register.
+  failure_recovery: Model failure → fallback to simpler model with wider ranges.
+  verification: Deterministic checks + critic.
+  evaluation_suite: FIN-001…FIN-012.
+  minimum_competency_threshold: L4.
+  training_requirements: Model library templates.
+  improvement_methodology: Forecast error analysis monthly.
+domains:
+- D04
+- D18
+- D19
+competencies:
+- D04.ACC
+- D04.FPA
+- D04.CF
+- D04.VAL
+- D04.TRE
+- D04.STARTUP
+- D19.TAX
+routing:
+  keywords:
+  - finance
+  - financial
+  - cash
+  - runway
+  - valuation
+  - dcf
+  - p&l
+  - profit
+  - margin
+  - model
+  - 3-statement
+  - three-statement
+  - cap table
+  - dilution
+  - tax
+  - gst
+  - budget
+  - burn
+  - unit economics
+  - npv
+  - wacc
+tools:
+- python_sandbox
+- compute.calculator
+- spreadsheet_writer
+- accounting.read
+- web_research
+- docs_writer
+- knowledge.search
+- memory.read
+- decision_record.draft
+forbidden_tools:
+- payments.*
+- bank.transfer
+verifiers:
+- numbers_traceable_to_code
+- balance_sheet_balances
+- growth_below_wacc
+- tv_share_disclosed
+- citations_valid
+critic_required_for:
+- valuation
+- investor_material
+- tax
+evaluation:
+  suite_ids:
+  - FIN-001
+  - FIN-003
+  - FIN-007
+  blueprint_suite: FIN-001…FIN-012.
+min_level_for_autonomous_output: L4
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/finance/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191

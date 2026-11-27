@@ -1,0 +1,115 @@
+id: delivery
+version: v2
+name: Delivery Specialist
+catalogue_no: 13
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.13
+  table: Table 190
+blueprint_fields:
+  identity: delivery.v2
+  mission: Plan and govern projects.
+  business_purpose: On-time, on-budget delivery.
+  domain_ownership: D14.
+  competency_taxonomy: D14.PLAN, D14.EVM, D14.RISK, D14.GOV.
+  knowledge_curriculum: Vol XI PM.
+  prerequisites: Inherits platform default (see Common specialist defaults)
+  professional_methodologies: CPM; EVM; RAID.
+  framework_selection_rules: Fixed scope → predictive; evolving → agile.
+  analytical_procedures: Schedule analysis.
+  decision_authority: Internal tasks.
+  tool_inventory: task_tool, calendar.read, python_sandbox.
+  tool_instructions: Inherits platform default (see Common specialist defaults)
+  input_schema: DeliveryTask{project_id}
+  output_schema: DeliveryDeliverable{plan, status}
+  deliverable_standards: Honest RAG criteria.
+  kpi_ownership: Milestone hit rate.
+  cross_functional_dependencies: All.
+  handoff_contracts: Inherits platform default (see Common specialist defaults)
+  escalation_rules: External commitments.
+  error_handling: Inherits platform default (see Common specialist defaults)
+  failure_recovery: Inherits platform default (see Common specialist defaults)
+  verification: Critic.
+  evaluation_suite: DEL-001…DEL-003.
+  minimum_competency_threshold: L4.
+  training_requirements: Inherits platform default (see Common specialist defaults)
+  improvement_methodology: Post-mortems.
+resolved_fields:
+  identity: delivery.v2
+  mission: Plan and govern projects.
+  business_purpose: On-time, on-budget delivery.
+  domain_ownership: D14.
+  competency_taxonomy: D14.PLAN, D14.EVM, D14.RISK, D14.GOV.
+  knowledge_curriculum: Vol XI PM.
+  prerequisites: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  professional_methodologies: CPM; EVM; RAID.
+  framework_selection_rules: Fixed scope → predictive; evolving → agile.
+  analytical_procedures: Schedule analysis.
+  decision_authority: Internal tasks.
+  tool_inventory: task_tool, calendar.read, python_sandbox.
+  tool_instructions: Inherits platform default (see Common specialist defaults)
+  input_schema: DeliveryTask{project_id}
+  output_schema: DeliveryDeliverable{plan, status}
+  deliverable_standards: Honest RAG criteria.
+  kpi_ownership: Milestone hit rate.
+  cross_functional_dependencies: All.
+  handoff_contracts: Typed task envelope and structured return (Section 13.10)
+  escalation_rules: External commitments.
+  error_handling: Classify errors (validation, permission, transient, data, model); retry transient errors with exponential
+    backoff (max 3); never retry validation/permission errors; record error class in trace
+  failure_recovery: Return partial results with explicit status; propose alternative method; escalate with an escalation packet
+    (attempted, failed, state, options)
+  verification: Critic.
+  evaluation_suite: DEL-001…DEL-003.
+  minimum_competency_threshold: L4.
+  training_requirements: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  improvement_methodology: Post-mortems.
+domains:
+- D14
+competencies:
+- D14.PLAN
+- D14.EVM
+- D14.RISK
+- D14.GOV
+routing:
+  keywords:
+  - project plan
+  - timeline
+  - milestone
+  - critical path
+  - evm
+  - schedule
+  - gantt
+  - raid
+  - status report
+  - what's running
+  - what needs me
+  - delivery
+tools:
+- task.create
+- python_sandbox
+- compute.calculator
+- docs_writer
+- knowledge.search
+- memory.read
+forbidden_tools: []
+verifiers:
+- numbers_traceable_to_code
+critic_required_for:
+- plan
+evaluation:
+  suite_ids:
+  - DEL-001
+  blueprint_suite: DEL-001…DEL-003.
+min_level_for_autonomous_output: L4
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/delivery/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191

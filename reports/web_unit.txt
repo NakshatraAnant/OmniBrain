@@ -1,0 +1,9 @@
+## typecheck
+$ tsc --noEmit
+exit=0
+## lint (Next core-web-vitals + typescript rules)
+    172 Warning: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+lint exit=0
+## unit (vitest)
+ Test Files  2 passed (2)
+      Tests  7 passed (7)

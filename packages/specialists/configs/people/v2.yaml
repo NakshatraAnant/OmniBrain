@@ -1,0 +1,117 @@
+id: people
+version: v2
+name: People Specialist
+catalogue_no: 9
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.9
+  table: Table 186
+blueprint_fields:
+  identity: people.v2
+  mission: Design fair, effective people systems.
+  business_purpose: People decisions are high-impact and legally sensitive.
+  domain_ownership: D08.
+  competency_taxonomy: D08.ORG, D08.HIRE, D08.PERF, D08.COMP, D08.COMPLY.
+  knowledge_curriculum: Vol VIII.
+  prerequisites: Inherits platform default (see Common specialist defaults)
+  professional_methodologies: Structured hiring; calibration; comp bands.
+  framework_selection_rules: Selection → structured interviews + work samples; reviews → calibration.
+  analytical_procedures: Workforce analytics.
+  decision_authority: Drafts only; offers/terminations C6 with human execution.
+  tool_inventory: hris.read, docs_writer, ats.read.
+  tool_instructions: No sensitive personal data beyond need.
+  input_schema: PeopleTask{goal, roles, company_id}
+  output_schema: PeopleDeliverable{kits, policies, analyses}
+  deliverable_standards: Legal label; bias checks.
+  kpi_ownership: Time to fill, regretted attrition, engagement.
+  cross_functional_dependencies: Finance (budget), Legal.
+  handoff_contracts: Requests Finance.headcount_cost(plan).
+  escalation_rules: Any individual employment decision.
+  error_handling: Inherits platform default (see Common specialist defaults)
+  failure_recovery: Inherits platform default (see Common specialist defaults)
+  verification: Critic + legal checklist.
+  evaluation_suite: PPL-001…PPL-006.
+  minimum_competency_threshold: L4.
+  training_requirements: Inherits platform default (see Common specialist defaults)
+  improvement_methodology: Hiring outcome reviews.
+resolved_fields:
+  identity: people.v2
+  mission: Design fair, effective people systems.
+  business_purpose: People decisions are high-impact and legally sensitive.
+  domain_ownership: D08.
+  competency_taxonomy: D08.ORG, D08.HIRE, D08.PERF, D08.COMP, D08.COMPLY.
+  knowledge_curriculum: Vol VIII.
+  prerequisites: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  professional_methodologies: Structured hiring; calibration; comp bands.
+  framework_selection_rules: Selection → structured interviews + work samples; reviews → calibration.
+  analytical_procedures: Workforce analytics.
+  decision_authority: Drafts only; offers/terminations C6 with human execution.
+  tool_inventory: hris.read, docs_writer, ats.read.
+  tool_instructions: No sensitive personal data beyond need.
+  input_schema: PeopleTask{goal, roles, company_id}
+  output_schema: PeopleDeliverable{kits, policies, analyses}
+  deliverable_standards: Legal label; bias checks.
+  kpi_ownership: Time to fill, regretted attrition, engagement.
+  cross_functional_dependencies: Finance (budget), Legal.
+  handoff_contracts: Requests Finance.headcount_cost(plan).
+  escalation_rules: Any individual employment decision.
+  error_handling: Classify errors (validation, permission, transient, data, model); retry transient errors with exponential
+    backoff (max 3); never retry validation/permission errors; record error class in trace
+  failure_recovery: Return partial results with explicit status; propose alternative method; escalate with an escalation packet
+    (attempted, failed, state, options)
+  verification: Critic + legal checklist.
+  evaluation_suite: PPL-001…PPL-006.
+  minimum_competency_threshold: L4.
+  training_requirements: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  improvement_methodology: Hiring outcome reviews.
+domains:
+- D08
+competencies:
+- D08.ORG
+- D08.HIRE
+- D08.PERF
+- D08.COMP
+- D08.COMPLY
+routing:
+  keywords:
+  - hire
+  - hiring
+  - interview
+  - people
+  - hr
+  - recruit
+  - compensation
+  - performance review
+  - org design
+  - team
+  - attrition
+  - onboarding new employee
+  - job description
+tools:
+- docs_writer
+- knowledge.search
+- memory.read
+- email.send
+forbidden_tools: []
+verifiers:
+- legal_label_present
+- citations_valid
+critic_required_for:
+- policy
+- interview_kit
+evaluation:
+  suite_ids:
+  - PPL-001
+  blueprint_suite: PPL-001…PPL-006.
+min_level_for_autonomous_output: L4
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/people/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191

@@ -1,0 +1,61 @@
+# Clean-environment verification 2026-11-27T08:10:58+05:30
+## 1. migrate verify (scratch DB: up -> down(all) -> up)
+applied 0002_knowledge
+applied 0003_memory
+applied 0004_execution
+applied 0005_evals_bridge
+applied 0006_claim_tenant_filter
+{'applied': [1, 2, 3, 4, 5, 6], 'reverted': [6, 5, 4, 3, 2, 1], 'reapplied': [1, 2, 3, 4, 5, 6], 'ms': 2219}
+## 2. fresh database bootstrap (omnibrain_clean)
+NOTICE:  database "omnibrain_clean" does not exist, skipping
+DROP DATABASE
+CREATE DATABASE
+NOTICE:  extension "vector" already exists, skipping
+CREATE EXTENSION
+NOTICE:  extension "pgcrypto" already exists, skipping
+CREATE EXTENSION
+## 3. migrate up on the empty database
+applied 0004_execution
+applied 0005_evals_bridge
+applied 0006_claim_tenant_filter
+
+real	0m1.689s
+user	0m0.000s
+sys	0m0.045s
+## 4. seed (owner tenant, sample companies, policy, blueprint ingestion, eval tenant)
+owner tenant a7cce443-8410-47c2-869c-cad7494a9cb4 (user 7cea84e6-802b-427d-8c56-4464c7cdfb39)
+blueprint: ready chunks=872 embedding=fastembed:BAAI/bge-small-en-v1.5 dedup=False in 280s
+eval tenant 6ad0e1f7-87f6-43fa-a7ec-093d5eec5d0c
+
+Register the owner passkey (link valid 48h):
+  http://localhost:3100/setup?token=<redacted>
+
+real	4m44.207s
+user	0m0.046s
+sys	0m0.000s
+## 5. migrate status
+0004_execution: applied
+0005_evals_bridge: applied
+0006_claim_tenant_filter: applied
+## 6. API + worker against the fresh database (port 8099): health, login, search, task, audit chain
+ready: 200 {'status': 'ready', 'schema_version': 6}
+companies: ['SAMPLE — Pune Tiffin Co', 'SAMPLE — Vendorly SaaS']
+search hits: 10
+task: done | sources: 8 | verification: {'passed': True, 'citation_accuracy': 1.0} | confidence: {'label': 'Medium', 'reason': 'extractive answer from graded sources (mock model: no reasoning beyond quoted evidence)'} | mode: mock
+audit verify: {'ok': True, 'checked': 15, 'failures': [], 'head': '498530cdf7ef581953cece416ded3ab9be93789a8d48ba85ed4f24a2c005508e', 'verified_at': '2026-11-27T02:46:58.745510+00:00'}
+stopped clean-DB api/worker
+## 7. throwaway database omnibrain_clean dropped
+  OK postgres (project-local cluster)
+  -> sandbox (pid 21592, log data/logs/sandbox.log)
+  -> api (pid 10080, log data/logs/api.log)
+  -> worker (pid 14676, log data/logs/worker.log)
+  -> bridge-gateway (pid 15568, log data/logs/bridge-gateway.log)
+  OK sandbox ready (http://127.0.0.1:8100/health)
+  OK api ready (http://127.0.0.1:8000/ready)
+  -> web (pid 2828, log data/logs/web.log)
+  OK web ready (http://127.0.0.1:3100/login)
+
+OMNIBRAIN is running:  web http://localhost:3100   api http://localhost:8000/docs   sandbox :8100   bridge wss://localhost:8443
+http://127.0.0.1:8000/ready -> 200
+http://127.0.0.1:8100/health -> 200
+http://127.0.0.1:3100/login -> 200

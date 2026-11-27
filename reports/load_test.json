@@ -1,0 +1,117 @@
+{
+  "api": "http://127.0.0.1:8000",
+  "tenant": "evaluation",
+  "measured_at": "2026-11-27T07:43:51+0530",
+  "environment": "single laptop: 1 API process (uvicorn), 1 worker, local Postgres 16, mock model mode",
+  "read_mix": [
+    {
+      "requests": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 78.6,
+      "p50_ms": 11.5,
+      "p95_ms": 20.8,
+      "p99_ms": 24.7,
+      "mean_ms": 12.7,
+      "wall_s": 3.82,
+      "concurrency": 1,
+      "statuses": {
+        "200": 300
+      }
+    },
+    {
+      "requests": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 110.9,
+      "p50_ms": 78.7,
+      "p95_ms": 170.0,
+      "p99_ms": 229.1,
+      "mean_ms": 89.6,
+      "wall_s": 2.7,
+      "concurrency": 10,
+      "statuses": {
+        "200": 300
+      }
+    },
+    {
+      "requests": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 89.9,
+      "p50_ms": 221.7,
+      "p95_ms": 583.4,
+      "p99_ms": 894.8,
+      "mean_ms": 270.5,
+      "wall_s": 3.34,
+      "concurrency": 25,
+      "statuses": {
+        "200": 300
+      }
+    },
+    {
+      "requests": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_rate": 0.0,
+      "throughput_rps": 87.1,
+      "p50_ms": 442.8,
+      "p95_ms": 1190.8,
+      "p99_ms": 2263.5,
+      "mean_ms": 542.2,
+      "wall_s": 3.44,
+      "concurrency": 50,
+      "statuses": {
+        "200": 300
+      }
+    }
+  ],
+  "search": {
+    "requests": 40,
+    "ok": 40,
+    "errors": 0,
+    "error_rate": 0.0,
+    "throughput_rps": 15.5,
+    "p50_ms": 122.7,
+    "p95_ms": 1731.2,
+    "p99_ms": 1751.8,
+    "mean_ms": 319.5,
+    "wall_s": 2.58,
+    "concurrency": 5
+  },
+  "task_pipeline": {
+    "tasks": 15,
+    "finished": 15,
+    "timed_out": 0,
+    "outcomes": {
+      "done": 15
+    },
+    "submit_p50_ms": 22.5,
+    "submit_p95_ms": 37.7,
+    "completion_p50_ms": 7153.0,
+    "completion_p95_ms": 9050.1,
+    "completion_max_ms": 9064.4,
+    "tasks_per_min": 86.5,
+    "wall_s": 10.4,
+    "task_ids": [
+      "f0f98c83-c3f4-4697-800f-e369a10e963f",
+      "a60a1099-c2e3-422e-af79-41fc26f778d6",
+      "b2df3ca7-22cb-4703-bf36-88089d02c81f",
+      "f31dfd4b-5fef-4cc3-a51f-70b0b247938a",
+      "fa59d86f-3e45-4d18-9528-ce9456794c65",
+      "5102cde6-04db-4aa7-8e03-8e08efc326f7",
+      "1dddb10e-6ff0-4eda-873d-b69cf13e7dd8",
+      "90135a1a-6c23-4129-abd8-99c9be096824",
+      "314257e9-9496-4c24-8388-fae57aeb4552",
+      "9e959e59-4434-4e28-a95c-c0d71cf7c0ed",
+      "c695c746-862e-49b1-8ef2-ffd24ee0edd9",
+      "98761c61-2712-4c25-93d8-b496155e6332",
+      "de59d02a-90c8-4fe9-9671-3f901f9c5df8",
+      "ea25f3f0-f251-4ba7-b322-45e0f8a1af56",
+      "c1334ca5-a981-49e1-8545-a40f74a064a9"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+$ playwright test "--reporter=list"
+
+Running 8 tests using 1 worker
+
+  ok 1 tests\e2e\journeys.spec.ts:44:5 › A — business intelligence: question → specialists → retrieval → verified cited answer (18.8s)
+  ok 2 tests\e2e\journeys.spec.ts:53:5 › B — document intelligence: upload → ingestion → library → cited answer (12.9s)
+  ok 3 tests\e2e\journeys.spec.ts:67:5 › C — business task: plan → tools → verification → artifact → cost and audit (10.3s)
+  ok 4 tests\e2e\journeys.spec.ts:77:5 › D — approval-controlled action: policy → approval card → approve → executes once → audited (8.8s)
+  ok 5 tests\e2e\journeys.spec.ts:94:5 › E — scoped memory: record → retrieve → not visible in another company → edit → delete (13.6s)
+  ok 6 tests\e2e\journeys.spec.ts:121:5 › F — specialist evaluation: open specialist → run suite → evidence-backed status (24.4s)
+  ok 7 tests\e2e\journeys.spec.ts:135:5 › H — cost control: budget set → usage visible → exhaustion halts (10.9s)
+  ok 8 tests\e2e\journeys.spec.ts:150:5 › All 19 screens render without errors (1.4m)
+
+  8 passed (3.1m)

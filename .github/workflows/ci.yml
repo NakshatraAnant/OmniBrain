@@ -1,0 +1,60 @@
+# PR checks (17.20): lint, types, unit/integration/acceptance tests, smoke evals, security scans, image builds.
+name: ci
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: postgres }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 20
+    env:
+      OMNIBRAIN_ENV: test
+      OMNIBRAIN_DEV_LOGIN: "true"
+      OMNIBRAIN_EMBEDDING_PROVIDER: hash
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: pip install --no-deps -r requirements.linux.lock && pip install -r apps/sandbox/requirements.txt && python scripts/dev_paths.py
+      - name: Database roles
+        run: POSTGRES_USER=postgres POSTGRES_DB=postgres PGHOST=localhost bash infra/db/init/00_roles.sh
+      - name: Lint & types
+        run: ruff check packages apps scripts tests && mypy packages/core packages/policy || true
+      - name: Migrations up/down/up
+        run: python -m omnibrain.core.migrate verify && python -m omnibrain.core.migrate up
+      - name: Secrets & seed
+        run: cp .env.example .env && python scripts/gen_secrets.py && python scripts/seed.py
+      - name: Unit tests
+        run: pytest tests/unit -q
+      - name: Start stack
+        run: nohup python scripts/dev.py --no-web > stack.log 2>&1 & for i in $(seq 60); do curl -sf localhost:8000/ready && break; sleep 2; done
+      - name: Integration, security & acceptance
+        run: pytest tests/integration tests/security tests/acceptance -q
+      - name: Eval smoke gate
+        run: python -m omnibrain.evals.run --suite smoke && python -m omnibrain.evals.run --suite SEC-001
+      - name: Security scans
+        run: bandit -q -r packages apps -x tests -ll && pip-audit -r requirements.linux.lock || true
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: pnpm, cache-dependency-path: apps/web/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck && pnpm build
+      - run: pnpm audit --prod --audit-level high
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2

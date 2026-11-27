@@ -1,0 +1,23 @@
+# Model routing table (17.2.5): task class -> primary + fallback (provider:model). Versioned with the repo;
+# eval evidence is stored against the resolved route string. Mock routes are used only when no provider key
+# is configured (OMNIBRAIN_MODEL_MODE=auto) or when explicitly forced (OMNIBRAIN_MODEL_MODE=mock).
+version: "2026-11-26.1"
+routes:
+  plan:      {primary: "anthropic:claude-opus-5-5",   fallback: "openai:gpt-5.1"}
+  route:     {primary: "anthropic:claude-haiku-5-5",  fallback: "openai:gpt-5.1-mini"}
+  draft:     {primary: "anthropic:claude-opus-5-5",   fallback: "openai:gpt-5.1"}
+  code:      {primary: "anthropic:claude-opus-5-5",   fallback: "openai:gpt-5.1"}
+  critic:    {primary: "openai:gpt-5.1",              fallback: "anthropic:claude-sonnet-5-5"}  # different family from drafter (16.6)
+  extract:   {primary: "anthropic:claude-haiku-5-5",  fallback: "openai:gpt-5.1-mini"}
+  summarize: {primary: "anthropic:claude-haiku-5-5",  fallback: "openai:gpt-5.1-mini"}
+  judge:     {primary: "anthropic:claude-sonnet-5-5", fallback: "openai:gpt-5.1"}
+mock_route: "mock:omnibrain-mock-1"
+# USD per million tokens. Anthropic prices: Claude API pricing table cached 2026-11-03.
+# OpenAI prices are placeholders to be verified against the vendor price list before live use.
+pricing:
+  "anthropic:claude-opus-5-5":   {input: 4.00, output: 20.00}
+  "anthropic:claude-sonnet-5-5": {input: 2.00, output: 10.00}
+  "anthropic:claude-haiku-5-5":  {input: 0.10, output: 0.50}
+  "openai:gpt-5.1":              {input: 1.25, output: 10.00, verified: false}
+  "openai:gpt-5.1-mini":         {input: 0.25, output: 2.00, verified: false}
+  "mock:omnibrain-mock-1":       {input: 0.0, output: 0.0}

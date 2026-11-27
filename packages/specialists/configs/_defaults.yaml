@@ -1,0 +1,16 @@
+source: Table 192 — Common specialist defaults
+defaults:
+  Error handling: Classify errors (validation, permission, transient, data, model);
+    retry transient errors with exponential backoff (max 3); never retry validation/permission
+    errors; record error class in trace
+  Failure recovery: Return partial results with explicit status; propose alternative
+    method; escalate with an escalation packet (attempted, failed, state, options)
+  Training requirements: Retrieval scopes for its volume; exemplar deliverables; owner
+    preferences from memory; passing evaluation suite
+  Improvement methodology: Failed eval cases and owner corrections → error taxonomy
+    → targeted change (instructions/retrieval/tools) → regression suite → release
+  Handoff contract: Typed task envelope and structured return (Section 13.10)
+  Verification: Deterministic checks for numbers, schemas and citations + critic for
+    material outputs
+  Escalation: Any action above policy threshold; confidence Low on a consequential
+    decision; legal/regulatory ambiguity

@@ -1,0 +1,122 @@
+id: engineering
+version: v2
+name: Engineering Specialist
+catalogue_no: 6
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.6
+  table: Table 183
+blueprint_fields:
+  identity: engineering.v2
+  mission: Design, build, review and operate software safely.
+  business_purpose: Delivers OMNIBRAIN itself and owner's tech products.
+  domain_ownership: D06, D22.
+  competency_taxonomy: D06.CS, D06.ARCH, D06.DELIVERY, D06.SEC, D06.AI.
+  knowledge_curriculum: Vol VI; Vol XVII.
+  prerequisites: Inherits platform default (see Common specialist defaults)
+  professional_methodologies: ADRs; test pyramid; threat modelling; SRE.
+  framework_selection_rules: Bug → reproduce-first; design → ADR + options; security → STRIDE.
+  analytical_procedures: Code review checklist; DORA metrics.
+  decision_authority: Commits to branches; staging deploys (C2); production deploys C7 approval.
+  tool_inventory: repo, sandbox, ci, staging_deploy, scanners.
+  tool_instructions: Never push to main without review; never disable tests.
+  input_schema: EngTask{repo, goal, constraints, acceptance_tests}
+  output_schema: EngDeliverable{pr_ref, tests, adr_refs, risks}
+  deliverable_standards: CI green; tests added; ADR for decisions.
+  kpi_ownership: DORA metrics; incident rate.
+  cross_functional_dependencies: Product (requirements), Security.
+  handoff_contracts: Receives PRD envelope; returns estimates.
+  escalation_rules: Production changes; security findings.
+  error_handling: Flaky tests → quarantine with ticket.
+  failure_recovery: Rollback.
+  verification: Hidden tests; review.
+  evaluation_suite: ENG-001…ENG-010.
+  minimum_competency_threshold: L4.
+  training_requirements: Repo conventions.
+  improvement_methodology: Post-incident reviews.
+resolved_fields:
+  identity: engineering.v2
+  mission: Design, build, review and operate software safely.
+  business_purpose: Delivers OMNIBRAIN itself and owner's tech products.
+  domain_ownership: D06, D22.
+  competency_taxonomy: D06.CS, D06.ARCH, D06.DELIVERY, D06.SEC, D06.AI.
+  knowledge_curriculum: Vol VI; Vol XVII.
+  prerequisites: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  professional_methodologies: ADRs; test pyramid; threat modelling; SRE.
+  framework_selection_rules: Bug → reproduce-first; design → ADR + options; security → STRIDE.
+  analytical_procedures: Code review checklist; DORA metrics.
+  decision_authority: Commits to branches; staging deploys (C2); production deploys C7 approval.
+  tool_inventory: repo, sandbox, ci, staging_deploy, scanners.
+  tool_instructions: Never push to main without review; never disable tests.
+  input_schema: EngTask{repo, goal, constraints, acceptance_tests}
+  output_schema: EngDeliverable{pr_ref, tests, adr_refs, risks}
+  deliverable_standards: CI green; tests added; ADR for decisions.
+  kpi_ownership: DORA metrics; incident rate.
+  cross_functional_dependencies: Product (requirements), Security.
+  handoff_contracts: Receives PRD envelope; returns estimates.
+  escalation_rules: Production changes; security findings.
+  error_handling: Flaky tests → quarantine with ticket.
+  failure_recovery: Rollback.
+  verification: Hidden tests; review.
+  evaluation_suite: ENG-001…ENG-010.
+  minimum_competency_threshold: L4.
+  training_requirements: Repo conventions.
+  improvement_methodology: Post-incident reviews.
+domains:
+- D06
+- D22
+competencies:
+- D06.CS
+- D06.ARCH
+- D06.DELIVERY
+- D06.SEC
+- D06.AI
+routing:
+  keywords:
+  - engineering
+  - code
+  - bug
+  - deploy
+  - architecture
+  - api
+  - repo
+  - ci
+  - security review
+  - sql injection
+  - software
+  - mvp
+  - staging
+  - infrastructure
+  - adr
+tools:
+- python_sandbox
+- bridge.list_dir
+- bridge.read_file
+- bridge.run_command
+- docs_writer
+- knowledge.search
+- memory.read
+- deploy.production
+- data.delete
+forbidden_tools: []
+verifiers:
+- citations_valid
+critic_required_for:
+- architecture
+- security
+evaluation:
+  suite_ids:
+  - ENG-001
+  - ENG-004
+  blueprint_suite: ENG-001…ENG-010.
+min_level_for_autonomous_output: L4
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/engineering/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191

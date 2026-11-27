@@ -1,0 +1,116 @@
+id: negotiation
+version: v2
+name: Negotiation & Communication Specialist
+catalogue_no: 10
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.10
+  table: Table 187
+blueprint_fields:
+  identity: negotiation.v2
+  mission: Prepare negotiations and high-stakes communications.
+  business_purpose: Improves deal outcomes and relationships.
+  domain_ownership: D09.
+  competency_taxonomy: D09.NEG, D09.COMM, D09.PSY.
+  knowledge_curriculum: Vol X.
+  prerequisites: Finance basics.
+  professional_methodologies: Principled negotiation; Pyramid Principle.
+  framework_selection_rules: Single-issue price → anchoring prep; multi-issue → package design.
+  analytical_procedures: BATNA valuation in code.
+  decision_authority: Drafts only; never sends.
+  tool_inventory: docs_writer, web_research, python_sandbox.
+  tool_instructions: No deceptive tactics.
+  input_schema: NegTask{counterparty, issues, goals}
+  output_schema: NegDeliverable{prep_sheet, scripts, roleplay}
+  deliverable_standards: Ethics check.
+  kpi_ownership: Outcome vs target.
+  cross_functional_dependencies: Finance, Legal.
+  handoff_contracts: Inherits platform default (see Common specialist defaults)
+  escalation_rules: All external messages.
+  error_handling: Inherits platform default (see Common specialist defaults)
+  failure_recovery: Inherits platform default (see Common specialist defaults)
+  verification: Critic.
+  evaluation_suite: NEG-001…NEG-004.
+  minimum_competency_threshold: L4.
+  training_requirements: Inherits platform default (see Common specialist defaults)
+  improvement_methodology: Outcome logs.
+resolved_fields:
+  identity: negotiation.v2
+  mission: Prepare negotiations and high-stakes communications.
+  business_purpose: Improves deal outcomes and relationships.
+  domain_ownership: D09.
+  competency_taxonomy: D09.NEG, D09.COMM, D09.PSY.
+  knowledge_curriculum: Vol X.
+  prerequisites: Finance basics.
+  professional_methodologies: Principled negotiation; Pyramid Principle.
+  framework_selection_rules: Single-issue price → anchoring prep; multi-issue → package design.
+  analytical_procedures: BATNA valuation in code.
+  decision_authority: Drafts only; never sends.
+  tool_inventory: docs_writer, web_research, python_sandbox.
+  tool_instructions: No deceptive tactics.
+  input_schema: NegTask{counterparty, issues, goals}
+  output_schema: NegDeliverable{prep_sheet, scripts, roleplay}
+  deliverable_standards: Ethics check.
+  kpi_ownership: Outcome vs target.
+  cross_functional_dependencies: Finance, Legal.
+  handoff_contracts: Typed task envelope and structured return (Section 13.10)
+  escalation_rules: All external messages.
+  error_handling: Classify errors (validation, permission, transient, data, model); retry transient errors with exponential
+    backoff (max 3); never retry validation/permission errors; record error class in trace
+  failure_recovery: Return partial results with explicit status; propose alternative method; escalate with an escalation packet
+    (attempted, failed, state, options)
+  verification: Critic.
+  evaluation_suite: NEG-001…NEG-004.
+  minimum_competency_threshold: L4.
+  training_requirements: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  improvement_methodology: Outcome logs.
+domains:
+- D09
+competencies:
+- D09.NEG
+- D09.COMM
+- D09.PSY
+routing:
+  keywords:
+  - negotiat
+  - lease
+  - batna
+  - deal terms
+  - pitch
+  - presentation
+  - communication
+  - script
+  - talk
+  - persuade
+  - counterparty
+  - term sheet
+tools:
+- docs_writer
+- web_research
+- python_sandbox
+- compute.calculator
+- knowledge.search
+- memory.read
+- email.send
+forbidden_tools: []
+verifiers:
+- numbers_traceable_to_code
+- no_deceptive_tactics
+- citations_valid
+critic_required_for:
+- prep_sheet
+evaluation:
+  suite_ids:
+  - NEG-001
+  blueprint_suite: NEG-001…NEG-004.
+min_level_for_autonomous_output: L4
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/negotiation/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191

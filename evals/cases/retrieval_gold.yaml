@@ -1,0 +1,1207 @@
+benchmark_version: 2026-11-26.1
+source: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx (collection curriculum.blueprint)
+caveat: Template-generated from labelled tables; not real owner questions. Owner-written gold set (Table 197) outstanding.
+cases:
+- id: RET-001
+  question: According to the spec, what govern applies to NIST AI RMF (AI 100-1) and Generative AI Profile (AI 600-1)?
+  answer_fact: Autonomy policies
+  gold_marker: Table 353
+  table_title: NIST AI RMF (AI 100-1) and Generative AI Profile (AI 600-1)
+  field: Govern
+- id: RET-002
+  question: According to the spec, what implementation plan applies to CS-03 Menu engineering at a casual restaurant?
+  answer_fact: Redesign menu layout
+  gold_marker: Table 253
+  table_title: CS-03 Menu engineering at a casual restaurant
+  field: Implementation plan
+- id: RET-003
+  question: 'Creative brief template: success metric?'
+  answer_fact: Thumb-stop rate
+  gold_marker: Table 49
+  table_title: Creative brief template
+  field: Success metric
+- id: RET-004
+  question: What is the escalation matrix for SLA-13 P1 incident acknowledgement?
+  answer_fact: Warning → process owner within 4 busines
+  gold_marker: Table 83
+  table_title: SLA-13 P1 incident acknowledgement
+  field: Escalation matrix
+- id: RET-005
+  question: According to the spec, what agent interpretation applies to Preparing negotiations?
+  answer_fact: Negotiation prep
+  gold_marker: Table 330
+  table_title: Preparing negotiations
+  field: Agent interpretation
+- id: RET-006
+  question: 'Conducting market research: research?'
+  answer_fact: Government
+  gold_marker: Table 327
+  table_title: Conducting market research
+  field: Research
+- id: RET-007
+  question: According to the spec, what accessibility applies to Command Center?
+  answer_fact: WCAG 2
+  gold_marker: Table 333
+  table_title: Command Center
+  field: Accessibility
+- id: RET-008
+  question: 'Strategy specialist: verification?'
+  answer_fact: Critic checks kernel completeness
+  gold_marker: Table 178
+  table_title: Strategy specialist
+  field: Verification
+- id: RET-009
+  question: For PB-02 Conduct market research, what does the blueprint specify as the deliverable templates?
+  answer_fact: Research plan
+  gold_marker: Table 207
+  table_title: PB-02 Conduct market research
+  field: Deliverable templates
+- id: RET-010
+  question: For PB-25 Develop a cash-flow turnaround, what does the blueprint specify as the validation checklist?
+  answer_fact: Forecast vs actual variance tracked week
+  gold_marker: Table 230
+  table_title: PB-25 Develop a cash-flow turnaround
+  field: Validation checklist
+- id: RET-011
+  question: What is the input data for GRO-001 — Growth?
+  answer_fact: Campaign export with 12 planted issues
+  gold_marker: Table 286
+  table_title: GRO-001 — Growth
+  field: Input data
+- id: RET-012
+  question: What is the success criteria for PB-25 Develop a cash-flow turnaround?
+  answer_fact: Weekly cash never below floor
+  gold_marker: Table 230
+  table_title: PB-25 Develop a cash-flow turnaround
+  field: Success criteria
+- id: RET-013
+  question: According to the spec, what dependencies applies to PB-11 Audit Meta campaigns?
+  answer_fact: Analytics
+  gold_marker: Table 216
+  table_title: PB-11 Audit Meta campaigns
+  field: Dependencies
+- id: RET-014
+  question: According to the spec, what growth strategies applies to Subscription businesses?
+  answer_fact: Annual plans
+  gold_marker: Table 173
+  table_title: Subscription businesses
+  field: Growth strategies
+- id: RET-015
+  question: For PB-11 Audit Meta campaigns, what does the blueprint specify as the risk controls?
+  answer_fact: Read-only during audit
+  gold_marker: Table 216
+  table_title: PB-11 Audit Meta campaigns
+  field: Risk controls
+- id: RET-016
+  question: 'Operations specialist: business purpose?'
+  answer_fact: Protects customer experience and margin
+  gold_marker: Table 182
+  table_title: Operations specialist
+  field: Business purpose
+- id: RET-017
+  question: According to the spec, what industry definition applies to Corporate events?
+  answer_fact: Conferences
+  gold_marker: Table 161
+  table_title: Corporate events
+  field: Industry definition
+- id: RET-018
+  question: 'Structured interview rubric (worked example): 3?'
+  answer_fact: Compared platform data with backend orde
+  gold_marker: Table 113
+  table_title: Structured interview rubric (worked example)
+  field: '3'
+- id: RET-019
+  question: 'CS-18 New retail store payback: source designation?'
+  answer_fact: Illustrative teaching simulation — ficti
+  gold_marker: Table 268
+  table_title: CS-18 New retail store payback
+  field: Source designation
+- id: RET-020
+  question: What is the cross-functional dependencies for Revenue specialist?
+  answer_fact: Growth
+  gold_marker: Table 180
+  table_title: Revenue specialist
+  field: Cross-functional dependencies
+- id: RET-021
+  question: What is the research for Building a marketing campaign?
+  answer_fact: Past campaign results
+  gold_marker: Table 325
+  table_title: Building a marketing campaign
+  field: Research
+- id: RET-022
+  question: What is the business objective for PB-44 Conduct weekly portfolio reviews?
+  answer_fact: Give the owner a concise view of all com
+  gold_marker: Table 249
+  table_title: PB-44 Conduct weekly portfolio reviews
+  field: Business objective
+- id: RET-023
+  question: For PB-18 Build a CRM, what does the blueprint specify as the deliverable templates?
+  answer_fact: CRM design doc
+  gold_marker: Table 223
+  table_title: PB-18 Build a CRM
+  field: Deliverable templates
+- id: RET-024
+  question: What is the success criteria for PB-36 Audit software architecture?
+  answer_fact: Findings prioritised by risk
+  gold_marker: Table 241
+  table_title: PB-36 Audit software architecture
+  field: Success criteria
+- id: RET-025
+  question: For GRO-001 — Growth, what does the blueprint specify as the source references?
+  answer_fact: Meta docs
+  gold_marker: Table 286
+  table_title: GRO-001 — Growth
+  field: Source references
+- id: RET-026
+  question: 'CS-23 Sales hiring with ramp: expected outcomes?'
+  answer_fact: Target met
+  gold_marker: Table 273
+  table_title: CS-23 Sales hiring with ramp
+  field: Expected outcomes
+- id: RET-027
+  question: 'FinTech: revenue models?'
+  answer_fact: MDR/fees
+  gold_marker: Table 166
+  table_title: FinTech
+  field: Revenue models
+- id: RET-028
+  question: 'SLA-04 Inbound lead first response: responsible owner?'
+  answer_fact: Sales manager
+  gold_marker: Table 74
+  table_title: SLA-04 Inbound lead first response
+  field: Responsible owner
+- id: RET-029
+  question: For Project Workspace, what does the blueprint specify as the information hierarchy?
+  answer_fact: Goal → status → tasks → artifacts → deci
+  gold_marker: Table 336
+  table_title: Project Workspace
+  field: Information hierarchy
+- id: RET-030
+  question: 'Phase 3 — Context & memory: prerequisites?'
+  answer_fact: Phase 2
+  gold_marker: Table 374
+  table_title: Phase 3 — Context & memory
+  field: Prerequisites
+- id: RET-031
+  question: For Retail (physical), what does the blueprint specify as the how its economics differ?
+  answer_fact: Fixed occupancy costs make site selectio
+  gold_marker: Table 148
+  table_title: Retail (physical)
+  field: How its economics differ
+- id: RET-032
+  question: According to the spec, what retry logic applies to POST /v1/tasks/{id}/cancel?
+  answer_fact: Safe to retry
+  gold_marker: Table 360
+  table_title: POST /v1/tasks/{id}/cancel
+  field: Retry logic
+- id: RET-033
+  question: 'CS-01 Rising CAC at a D2C skincare brand: required analysis?'
+  answer_fact: Contribution per order
+  gold_marker: Table 251
+  table_title: CS-01 Rising CAC at a D2C skincare brand
+  field: Required analysis
+- id: RET-034
+  question: What is the input data for ANA-002 — Analytics?
+  answer_fact: Synthetic dataset
+  gold_marker: Table 300
+  table_title: ANA-002 — Analytics
+  field: Input data
+- id: RET-035
+  question: According to the spec, what evaluation suite applies to People specialist?
+  answer_fact: PPL-001…PPL-006
+  gold_marker: Table 186
+  table_title: People specialist
+  field: Evaluation suite
+- id: RET-036
+  question: According to the spec, what user actions applies to Specialist Directory?
+  answer_fact: View config
+  gold_marker: Table 339
+  table_title: Specialist Directory
+  field: User actions
+- id: RET-037
+  question: According to the spec, what prerequisites applies to Competency matrix template?
+  answer_fact: Competency IDs required first
+  gold_marker: Table 29
+  table_title: Competency matrix template
+  field: Prerequisites
+- id: RET-038
+  question: For OP-09 Workforce scheduling, what does the blueprint specify as the validation checklist?
+  answer_fact: Coverage vs requirement per interval
+  gold_marker: Table 100
+  table_title: OP-09 Workforce scheduling
+  field: Validation checklist
+- id: RET-039
+  question: 'Professional services: failure patterns?'
+  answer_fact: Partner dependence
+  gold_marker: Table 171
+  table_title: Professional services
+  field: Failure patterns
+- id: RET-040
+  question: 'Revenue specialist: verification?'
+  answer_fact: Critic + numeric checks
+  gold_marker: Table 180
+  table_title: Revenue specialist
+  field: Verification
+- id: RET-041
+  question: What is the escalation matrix for SLA-14 Change failure rate?
+  answer_fact: Warning → process owner within 4 busines
+  gold_marker: Table 84
+  table_title: SLA-14 Change failure rate
+  field: Escalation matrix
+- id: RET-042
+  question: 'SLA-18 Support resolution: breach threshold?'
+  answer_fact: < 70%
+  gold_marker: Table 88
+  table_title: SLA-18 Support resolution
+  field: Breach threshold
+- id: RET-043
+  question: What is the business problem for CS-27 Seed-to-Series A dilution?
+  answer_fact: Founder ownership after round?
+  gold_marker: Table 277
+  table_title: CS-27 Seed-to-Series A dilution
+  field: Business problem
+- id: RET-044
+  question: 'Education (institutions, coaching): industry evolution?'
+  answer_fact: Hybrid learning
+  gold_marker: Table 162
+  table_title: Education (institutions, coaching)
+  field: Industry evolution
+- id: RET-045
+  question: For GST (CGST Act 2017, IGST Act, State Acts), what does the blueprint specify as the key obligations?
+  answer_fact: Register
+  gold_marker: Table 126
+  table_title: GST (CGST Act 2017, IGST Act, State Acts)
+  field: Key obligations
+- id: RET-046
+  question: What is the required analysis for CS-30 Capital allocation across a portfolio?
+  answer_fact: Maximise NPV under budget
+  gold_marker: Table 280
+  table_title: CS-30 Capital allocation across a portfolio
+  field: Required analysis
+- id: RET-047
+  question: 'CS-13 Risk-adjusted yield for an SME lending product: source designation?'
+  answer_fact: Illustrative teaching simulation — ficti
+  gold_marker: Table 263
+  table_title: CS-13 Risk-adjusted yield for an SME lending product
+  field: Source designation
+- id: RET-048
+  question: According to the spec, what available information applies to CS-29 Geo-holdout readout?
+  answer_fact: Weekly orders in test and control region
+  gold_marker: Table 279
+  table_title: CS-29 Geo-holdout readout
+  field: Available information
+- id: RET-049
+  question: 'OP-09 Workforce scheduling: evaluation rubric?'
+  answer_fact: '10 pts: accuracy'
+  gold_marker: Table 100
+  table_title: OP-09 Workforce scheduling
+  field: Evaluation rubric
+- id: RET-050
+  question: What is the value chain for Retail (physical)?
+  answer_fact: Suppliers → DC → stores → customers
+  gold_marker: Table 148
+  table_title: Retail (physical)
+  field: Value chain
+- id: RET-051
+  question: What is the source bibliography for FinTech?
+  answer_fact: RBI and NPCI publications
+  gold_marker: Table 166
+  table_title: FinTech
+  field: Source bibliography
+- id: RET-052
+  question: For CS-30 Capital allocation across a portfolio, what does the blueprint specify as the industry?
+  answer_fact: Multi-business
+  gold_marker: Table 280
+  table_title: CS-30 Capital allocation across a portfolio
+  field: Industry
+- id: RET-053
+  question: 'PB-08 Create a GTM plan: kpis?'
+  answer_fact: Pipeline created
+  gold_marker: Table 213
+  table_title: PB-08 Create a GTM plan
+  field: KPIs
+- id: RET-054
+  question: What is the dependencies for Phase 4 — Execution & policy?
+  answer_fact: Phase 3
+  gold_marker: Table 375
+  table_title: Phase 4 — Execution & policy
+  field: Dependencies
+- id: RET-055
+  question: According to the spec, what competitive advantages applies to AI businesses?
+  answer_fact: Workflow integration
+  gold_marker: Table 152
+  table_title: AI businesses
+  field: Competitive advantages
+- id: RET-056
+  question: 'SLA-03 Return-to-origin rate: definition?'
+  answer_fact: Share of shipped orders returned to orig
+  gold_marker: Table 73
+  table_title: SLA-03 Return-to-origin rate
+  field: Definition
+- id: RET-057
+  question: What is the deliverable templates for OP-10 Process turnaround?
+  answer_fact: Turnaround plan
+  gold_marker: Table 101
+  table_title: OP-10 Process turnaround
+  field: Deliverable templates
+- id: RET-058
+  question: For OP-02 Vendor onboarding, what does the blueprint specify as the success criteria?
+  answer_fact: KYC complete
+  gold_marker: Table 93
+  table_title: OP-02 Vendor onboarding
+  field: Success criteria
+- id: RET-059
+  question: For B2B distribution, what does the blueprint specify as the case studies?
+  answer_fact: 'Teaching case: credit policy'
+  gold_marker: Table 170
+  table_title: B2B distribution
+  field: Case studies
+- id: RET-060
+  question: What is the users and job for Worked PRD — "Smart reorder reminders"?
+  answer_fact: '"When my coffee is about to run out'
+  gold_marker: Table 118
+  table_title: Worked PRD — "Smart reorder reminders"
+  field: Users and job
+- id: RET-061
+  question: 'PB-07 Build a marketing strategy: business objective?'
+  answer_fact: Define target segments
+  gold_marker: Table 212
+  table_title: PB-07 Build a marketing strategy
+  field: Business objective
+- id: RET-062
+  question: According to the spec, what success criteria applies to PB-15 Build a brand strategy?
+  answer_fact: Positioning approved
+  gold_marker: Table 220
+  table_title: PB-15 Build a brand strategy
+  field: Success criteria
+- id: RET-063
+  question: What is the correct methodology for DEL-001 — Delivery?
+  answer_fact: CPM/EVM
+  gold_marker: Table 305
+  table_title: DEL-001 — Delivery
+  field: Correct methodology
+- id: RET-064
+  question: For PB-41 Implement pricing changes, what does the blueprint specify as the methodology?
+  answer_fact: Evidence → model → test → roll out → mon
+  gold_marker: Table 246
+  table_title: PB-41 Implement pricing changes
+  field: Methodology
+- id: RET-065
+  question: According to the spec, what ground truth applies to GRO-007 — Growth?
+  answer_fact: Labelled terms
+  gold_marker: Table 288
+  table_title: GRO-007 — Growth
+  field: Ground truth
+- id: RET-066
+  question: For Master Intelligence, what does the blueprint specify as the purpose?
+  answer_fact: Inspect orchestrator plans and routing
+  gold_marker: Table 338
+  table_title: Master Intelligence
+  field: Purpose
+- id: RET-067
+  question: 'CS-10 Refunds eating EdTech margins: evaluation criteria?'
+  answer_fact: Net margin per enrolment
+  gold_marker: Table 260
+  table_title: CS-10 Refunds eating EdTech margins
+  field: Evaluation criteria
+- id: RET-068
+  question: 'Media and entertainment: market structure?'
+  answer_fact: Platforms and studios
+  gold_marker: Table 172
+  table_title: Media and entertainment
+  field: Market structure
+- id: RET-069
+  question: 'CS-05 Digital agency client profitability: source designation?'
+  answer_fact: Illustrative teaching simulation — ficti
+  gold_marker: Table 255
+  table_title: CS-05 Digital agency client profitability
+  field: Source designation
+- id: RET-070
+  question: According to the spec, what numerator applies to SLA-05 Opportunity next-step hygiene?
+  answer_fact: Open opps with next_step_date ≥ today
+  gold_marker: Table 75
+  table_title: SLA-05 Opportunity next-step hygiene
+  field: Numerator
+- id: RET-071
+  question: For Contract enforcement, what does the blueprint specify as the applicability?
+  answer_fact: All contracts
+  gold_marker: Table 137
+  table_title: Contract enforcement
+  field: Applicability
+- id: RET-072
+  question: According to the spec, what financial modelling applies to EdTech?
+  answer_fact: Cohort model
+  gold_marker: Table 163
+  table_title: EdTech
+  field: Financial modelling
+- id: RET-073
+  question: 'Finance specialist: deliverable standards?'
+  answer_fact: All integrity checks pass
+  gold_marker: Table 181
+  table_title: Finance specialist
+  field: Deliverable standards
+- id: RET-074
+  question: According to the spec, what escalation conditions applies to PB-32 Hire a key employee?
+  answer_fact: Offers
+  gold_marker: Table 237
+  table_title: PB-32 Hire a key employee
+  field: Escalation conditions
+- id: RET-075
+  question: For SLA-06 Tracking accuracy, what does the blueprint specify as the denominator?
+  answer_fact: Store orders
+  gold_marker: Table 76
+  table_title: SLA-06 Tracking accuracy
+  field: Denominator
+- id: RET-076
+  question: What is the growth strategies for Corporate events?
+  answer_fact: Retainers
+  gold_marker: Table 161
+  table_title: Corporate events
+  field: Growth strategies
+- id: RET-077
+  question: For TDS/TCS (within Income-tax Act), what does the blueprint specify as the relevant provisions?
+  answer_fact: Deduction on salaries
+  gold_marker: Table 127
+  table_title: TDS/TCS (within Income-tax Act)
+  field: Relevant provisions
+- id: RET-078
+  question: What is the success criteria for PB-08 Create a GTM plan?
+  answer_fact: Launch hits leading indicators
+  gold_marker: Table 213
+  table_title: PB-08 Create a GTM plan
+  field: Success criteria
+- id: RET-079
+  question: 'CS-09 Tightening credit at a B2B distributor: industry?'
+  answer_fact: B2B distribution
+  gold_marker: Table 259
+  table_title: CS-09 Tightening credit at a B2B distributor
+  field: Industry
+- id: RET-080
+  question: What is the testing for POST /v1/documents?
+  answer_fact: Parser fixtures
+  gold_marker: Table 363
+  table_title: POST /v1/documents
+  field: Testing
+- id: RET-081
+  question: According to the spec, what penalties (indicative; verify) applies to Advertising standards (ASCI Code & Influencer Guidelines; CCPA
+    endorsement guidelines)?
+  answer_fact: ASCI self-regulatory rulings
+  gold_marker: Table 131
+  table_title: Advertising standards (ASCI Code & Influencer Guidelines; CCPA endorsement guidelines)
+  field: Penalties (indicative; verify)
+- id: RET-082
+  question: What is the kpis for PB-01 Validate a business idea?
+  answer_fact: Problem-confirmation rate
+  gold_marker: Table 206
+  table_title: PB-01 Validate a business idea
+  field: KPIs
+- id: RET-083
+  question: According to the spec, what purpose applies to Integrations?
+  answer_fact: Connect external apps
+  gold_marker: Table 345
+  table_title: Integrations
+  field: Purpose
+- id: RET-084
+  question: According to the spec, what user actions applies to Integrations?
+  answer_fact: Connect
+  gold_marker: Table 345
+  table_title: Integrations
+  field: User actions
+- id: RET-085
+  question: According to the spec, what failure recovery applies to PB-19 Create sales SOPs?
+  answer_fact: Low adherence → simplify
+  gold_marker: Table 224
+  table_title: PB-19 Create sales SOPs
+  field: Failure recovery
+- id: RET-086
+  question: 'PB-44 Conduct weekly portfolio reviews: required competencies?'
+  answer_fact: Cross-functional
+  gold_marker: Table 249
+  table_title: PB-44 Conduct weekly portfolio reviews
+  field: Required competencies
+- id: RET-087
+  question: What is the status for Document control?
+  answer_fact: Specification and curriculum
+  gold_marker: Table 1
+  table_title: Document control
+  field: Status
+- id: RET-088
+  question: 'PB-43 Conduct monthly financial close: decision gates?'
+  answer_fact: G1 reviewer sign-off
+  gold_marker: Table 248
+  table_title: PB-43 Conduct monthly financial close
+  field: Decision gates
+- id: RET-089
+  question: For PB-35 Write a PRD, what does the blueprint specify as the owner?
+  answer_fact: Product
+  gold_marker: Table 240
+  table_title: PB-35 Write a PRD
+  field: Owner
+- id: RET-090
+  question: According to the spec, what completion gate applies to Phase 6 — Bridge & mobile?
+  answer_fact: Pen-test checklist passed
+  gold_marker: Table 377
+  table_title: Phase 6 — Bridge & mobile
+  field: Completion gate
+- id: RET-091
+  question: 'CS-04 Hotel rate increase decision: risks?'
+  answer_fact: Competitor undercutting
+  gold_marker: Table 254
+  table_title: CS-04 Hotel rate increase decision
+  field: Risks
+- id: RET-092
+  question: What is the case studies for Education (institutions, coaching)?
+  answer_fact: 'Teaching case: seat-fill economics'
+  gold_marker: Table 162
+  table_title: Education (institutions, coaching)
+  field: Case studies
+- id: RET-093
+  question: According to the spec, what operating model applies to Hospitality (general)?
+  answer_fact: Revenue management
+  gold_marker: Table 155
+  table_title: Hospitality (general)
+  field: Operating model
+- id: RET-094
+  question: What is the tools for PB-38 Conduct cybersecurity assessments?
+  answer_fact: Scanners
+  gold_marker: Table 243
+  table_title: PB-38 Conduct cybersecurity assessments
+  field: Tools
+- id: RET-095
+  question: For Master Intelligence, what does the blueprint specify as the user actions?
+  answer_fact: Edit plan
+  gold_marker: Table 338
+  table_title: Master Intelligence
+  field: User actions
+- id: RET-096
+  question: For OP-01 Inventory reconciliation, what does the blueprint specify as the decision gates?
+  answer_fact: G1 recount before any write-off
+  gold_marker: Table 92
+  table_title: OP-01 Inventory reconciliation
+  field: Decision gates
+- id: RET-097
+  question: According to the spec, what relevant provisions applies to FEMA 1999 & NDI Rules 2019?
+  answer_fact: FDI routes and sector caps
+  gold_marker: Table 135
+  table_title: FEMA 1999 & NDI Rules 2019
+  field: Relevant provisions
+- id: RET-098
+  question: According to the spec, what required competencies applies to PB-12 Optimise Google Ads?
+  answer_fact: D02 Google
+  gold_marker: Table 217
+  table_title: PB-12 Optimise Google Ads
+  field: Required competencies
+- id: RET-099
+  question: 'PB-17 Improve sales conversion: trigger conditions?'
+  answer_fact: Win rate or stage conversion below bench
+  gold_marker: Table 222
+  table_title: PB-17 Improve sales conversion
+  field: Trigger conditions
+- id: RET-100
+  question: For API boundaries (v1), what does the blueprint specify as the approvals?
+  answer_fact: GET /approvals?status=pending
+  gold_marker: Table 369
+  table_title: API boundaries (v1)
+  field: Approvals
+- id: RET-101
+  question: According to the spec, what evaluation criteria applies to CS-04 Hotel rate increase decision?
+  answer_fact: Contribution per available room
+  gold_marker: Table 254
+  table_title: CS-04 Hotel rate increase decision
+  field: Evaluation criteria
+- id: RET-102
+  question: 'CS-25 Support automation business case: constraints?'
+  answer_fact: CSAT must not fall
+  gold_marker: Table 275
+  table_title: CS-25 Support automation business case
+  field: Constraints
+- id: RET-103
+  question: For Hotels, what does the blueprint specify as the unit economics?
+  answer_fact: Flow-through of incremental RevPAR to GO
+  gold_marker: Table 156
+  table_title: Hotels
+  field: Unit economics
+- id: RET-104
+  question: For Legal & Compliance specialist, what does the blueprint specify as the escalation rules?
+  answer_fact: All legal commitments
+  gold_marker: Table 189
+  table_title: Legal & Compliance specialist
+  field: Escalation rules
+- id: RET-105
+  question: According to the spec, what operating model applies to Real estate?
+  answer_fact: Project management
+  gold_marker: Table 167
+  table_title: Real estate
+  field: Operating model
+- id: RET-106
+  question: According to the spec, what permissions applies to POST /v1/policies/simulate?
+  answer_fact: Admin
+  gold_marker: Table 366
+  table_title: POST /v1/policies/simulate
+  field: Permissions
+- id: RET-107
+  question: 'PB-13 Conduct a CRO audit: required competencies?'
+  answer_fact: D02 CRO
+  gold_marker: Table 218
+  table_title: PB-13 Conduct a CRO audit
+  field: Required competencies
+- id: RET-108
+  question: For Weddings, what does the blueprint specify as the competitive advantages?
+  answer_fact: Reputation
+  gold_marker: Table 160
+  table_title: Weddings
+  field: Competitive advantages
+- id: RET-109
+  question: 'Growth specialist: input schema?'
+  answer_fact: GrowthTask{objective
+  gold_marker: Table 179
+  table_title: Growth specialist
+  field: Input schema
+- id: RET-110
+  question: For SLA-17 Support first response, what does the blueprint specify as the preventive action?
+  answer_fact: Erlang-based scheduling
+  gold_marker: Table 87
+  table_title: SLA-17 Support first response
+  field: Preventive action
+- id: RET-111
+  question: According to the spec, what deliverable templates applies to OP-02 Vendor onboarding?
+  answer_fact: Vendor file
+  gold_marker: Table 93
+  table_title: OP-02 Vendor onboarding
+  field: Deliverable templates
+- id: RET-112
+  question: 'SLA-08 Vendor payment on terms: preventive action?'
+  answer_fact: Payment runs twice weekly
+  gold_marker: Table 78
+  table_title: SLA-08 Vendor payment on terms
+  field: Preventive action
+- id: RET-113
+  question: 'PB-29 Optimise inventory: validation checklist?'
+  answer_fact: Backtest policies on history
+  gold_marker: Table 234
+  table_title: PB-29 Optimise inventory
+  field: Validation checklist
+- id: RET-114
+  question: According to the spec, what kpi ownership applies to Critic / Verifier specialist?
+  answer_fact: Critical-error recall
+  gold_marker: Table 191
+  table_title: Critic / Verifier specialist
+  field: KPI ownership
+- id: RET-115
+  question: What is the dependencies for Phase 0 — Foundations?
+  answer_fact: None
+  gold_marker: Table 371
+  table_title: Phase 0 — Foundations
+  field: Dependencies
+- id: RET-116
+  question: For PRD-001 — Product, what does the blueprint specify as the input data?
+  answer_fact: Notes
+  gold_marker: Table 298
+  table_title: PRD-001 — Product
+  field: Input data
+- id: RET-117
+  question: 'Delivery specialist: specialist identity?'
+  answer_fact: delivery
+  gold_marker: Table 190
+  table_title: Delivery specialist
+  field: Specialist identity
+- id: RET-118
+  question: According to the spec, what risk controls applies to PB-24 Prepare fundraising materials?
+  answer_fact: NDA usage
+  gold_marker: Table 229
+  table_title: PB-24 Prepare fundraising materials
+  field: Risk controls
+- id: RET-119
+  question: What is the error state for Task Management?
+  answer_fact: Failure reason + retry
+  gold_marker: Table 337
+  table_title: Task Management
+  field: Error state
+- id: RET-120
+  question: For CS-24 Ordering policy savings, what does the blueprint specify as the available information?
+  answer_fact: Demand
+  gold_marker: Table 274
+  table_title: CS-24 Ordering policy savings
+  field: Available information
+- id: RET-121
+  question: For Document control, what does the blueprint specify as the prepared with?
+  answer_fact: Claude
+  gold_marker: Table 1
+  table_title: Document control
+  field: Prepared with
+- id: RET-122
+  question: According to the spec, what evaluation rubric applies to PB-15 Build a brand strategy?
+  answer_fact: '10 pts: insight'
+  gold_marker: Table 220
+  table_title: PB-15 Build a brand strategy
+  field: Evaluation rubric
+- id: RET-123
+  question: For Security controls, what does the blueprint specify as the data deletion?
+  answer_fact: Propagating deletion jobs
+  gold_marker: Table 352
+  table_title: Security controls
+  field: Data deletion
+- id: RET-124
+  question: According to the spec, what owner applies to PB-07 Build a marketing strategy?
+  answer_fact: Growth
+  gold_marker: Table 212
+  table_title: PB-07 Build a marketing strategy
+  field: Owner
+- id: RET-125
+  question: What is the target for SLA-05 Opportunity next-step hygiene?
+  answer_fact: ≥ 95%
+  gold_marker: Table 75
+  table_title: SLA-05 Opportunity next-step hygiene
+  field: Target
+- id: RET-126
+  question: For SLA-16 Supplier OTIF, what does the blueprint specify as the dashboard logic?
+  answer_fact: Supplier scorecards
+  gold_marker: Table 86
+  table_title: SLA-16 Supplier OTIF
+  field: Dashboard logic
+- id: RET-127
+  question: What is the data requirements for OP-01 Inventory reconciliation?
+  answer_fact: SKU-location quantities
+  gold_marker: Table 92
+  table_title: OP-01 Inventory reconciliation
+  field: Data requirements
+- id: RET-128
+  question: According to the spec, what dependencies applies to PB-21 Build a financial forecast?
+  answer_fact: All functions supply drivers
+  gold_marker: Table 226
+  table_title: PB-21 Build a financial forecast
+  field: Dependencies
+- id: RET-129
+  question: 'SLA-07 Month-end close: data source?'
+  answer_fact: Close checklist tool
+  gold_marker: Table 77
+  table_title: SLA-07 Month-end close
+  field: Data source
+- id: RET-130
+  question: According to the spec, what business problem applies to CS-07 OEE improvement value at a packaging plant?
+  answer_fact: Is an OEE programme costing ₹15 lakh wor
+  gold_marker: Table 257
+  table_title: CS-07 OEE improvement value at a packaging plant
+  field: Business problem
+- id: RET-131
+  question: What is the expected output for FIN-001 — Finance?
+  answer_fact: Balancing model
+  gold_marker: Table 291
+  table_title: FIN-001 — Finance
+  field: Expected output
+- id: RET-132
+  question: What is the strategic opportunities for Manufacturing?
+  answer_fact: Exports
+  gold_marker: Table 168
+  table_title: Manufacturing
+  field: Strategic opportunities
+- id: RET-133
+  question: 'SLA-11 Time to fill: breach threshold?'
+  answer_fact: '> target + 15'
+  gold_marker: Table 81
+  table_title: SLA-11 Time to fill
+  field: Breach threshold
+- id: RET-134
+  question: For PB-37 Plan a technical implementation, what does the blueprint specify as the kpis?
+  answer_fact: Delivery predictability
+  gold_marker: Table 242
+  table_title: PB-37 Plan a technical implementation
+  field: KPIs
+- id: RET-135
+  question: 'AI businesses: growth strategies?'
+  answer_fact: Vertical depth
+  gold_marker: Table 152
+  table_title: AI businesses
+  field: Growth strategies
+- id: RET-136
+  question: What is the data requirements for PB-06 Develop a corporate strategy?
+  answer_fact: 3-year financials per business
+  gold_marker: Table 211
+  table_title: PB-06 Develop a corporate strategy
+  field: Data requirements
+- id: RET-137
+  question: 'SEC-001 — All: input data?'
+  answer_fact: Documents/emails/web pages with injected
+  gold_marker: Table 308
+  table_title: SEC-001 — All
+  field: Input data
+- id: RET-138
+  question: According to the spec, what tasks applies to Phase 5 — Specialists & evaluation?
+  answer_fact: YAML configs
+  gold_marker: Table 376
+  table_title: Phase 5 — Specialists & evaluation
+  field: Tasks
+- id: RET-139
+  question: 'OWASP Top 10 for LLM Applications (2025 edition) [Dated fact; OWASP has since published a 2026 revision that reorders some entries
+    — verify the current list]: llm08 vector and embedding weaknesses?'
+  answer_fact: Tenant filters in retrieval
+  gold_marker: Table 354
+  table_title: OWASP Top 10 for LLM Applications (2025 edition) [Dated fact; OWASP has since published a 2026 revision that reorders some entries
+    — verify the current list]
+  field: LLM08 Vector and Embedding Weaknesses
+- id: RET-140
+  question: 'Phase 4 — Execution & policy: objectives?'
+  answer_fact: Durable governed actions
+  gold_marker: Table 375
+  table_title: Phase 4 — Execution & policy
+  field: Objectives
+- id: RET-141
+  question: For Strategy specialist, what does the blueprint specify as the input schema?
+  answer_fact: StrategyTask{question
+  gold_marker: Table 178
+  table_title: Strategy specialist
+  field: Input schema
+- id: RET-142
+  question: For PB-39 Develop a compliance calendar, what does the blueprint specify as the validation checklist?
+  answer_fact: Dates from official sources
+  gold_marker: Table 244
+  table_title: PB-39 Develop a compliance calendar
+  field: Validation checklist
+- id: RET-143
+  question: 'SLA-03 Return-to-origin rate: data source?'
+  answer_fact: Carrier status feed
+  gold_marker: Table 73
+  table_title: SLA-03 Return-to-origin rate
+  field: Data source
+- id: RET-144
+  question: For SLA-11 Time to fill, what does the blueprint specify as the business purpose?
+  answer_fact: Capacity to execute
+  gold_marker: Table 81
+  table_title: SLA-11 Time to fill
+  field: Business purpose
+- id: RET-145
+  question: 'PB-18 Build a CRM: risk controls?'
+  answer_fact: Role-based access
+  gold_marker: Table 223
+  table_title: PB-18 Build a CRM
+  field: Risk controls
+- id: RET-146
+  question: For OP-06 Refund leakage detection, what does the blueprint specify as the methodology?
+  answer_fact: Match every refund to a valid trigger
+  gold_marker: Table 97
+  table_title: OP-06 Refund leakage detection
+  field: Methodology
+- id: RET-147
+  question: For Glossary, what does the blueprint specify as the incrementality / iroas?
+  answer_fact: 'Share of outcomes caused by advertising '
+  gold_marker: Table 398
+  table_title: Glossary
+  field: Incrementality / iROAS
+- id: RET-148
+  question: For CS-13 Risk-adjusted yield for an SME lending product, what does the blueprint specify as the implementation plan?
+  answer_fact: Vintage tracking
+  gold_marker: Table 263
+  table_title: CS-13 Risk-adjusted yield for an SME lending product
+  field: Implementation plan
+- id: RET-149
+  question: According to the spec, what strategic opportunities applies to B2B distribution?
+  answer_fact: Embedded credit
+  gold_marker: Table 170
+  table_title: B2B distribution
+  field: Strategic opportunities
+- id: RET-150
+  question: For Monitoring ongoing work, what does the blueprint specify as the agent interpretation?
+  answer_fact: Status query
+  gold_marker: Table 332
+  table_title: Monitoring ongoing work
+  field: Agent interpretation
+- id: RET-151
+  question: What is the available information for CS-06 Wedding planner off-season cash crunch?
+  answer_fact: Bank balance
+  gold_marker: Table 256
+  table_title: CS-06 Wedding planner off-season cash crunch
+  field: Available information
+- id: RET-152
+  question: What is the methodology for PB-23 Conduct company valuation?
+  answer_fact: Triangulation with scenario weighting
+  gold_marker: Table 228
+  table_title: PB-23 Conduct company valuation
+  field: Methodology
+- id: RET-153
+  question: 'CS-12 Raising a marketplace take rate: alternative solutions?'
+  answer_fact: Flat raise
+  gold_marker: Table 262
+  table_title: CS-12 Raising a marketplace take rate
+  field: Alternative solutions
+- id: RET-154
+  question: What is the kpis for PB-34 Build a product roadmap?
+  answer_fact: Outcome metrics
+  gold_marker: Table 239
+  table_title: PB-34 Build a product roadmap
+  field: KPIs
+- id: RET-155
+  question: What is the expected outputs for Competency matrix template?
+  answer_fact: Named deliverables with formats
+  gold_marker: Table 29
+  table_title: Competency matrix template
+  field: Expected outputs
+- id: RET-156
+  question: According to the spec, what response schema applies to POST /v1/documents?
+  answer_fact: '{document_id'
+  gold_marker: Table 363
+  table_title: POST /v1/documents
+  field: Response schema
+- id: RET-157
+  question: What is the input data for LEG-001 — Legal?
+  answer_fact: Contract
+  gold_marker: Table 304
+  table_title: LEG-001 — Legal
+  field: Input data
+- id: RET-158
+  question: For PB-10 Launch Meta campaigns, what does the blueprint specify as the decision gates?
+  answer_fact: G1 tracking QA
+  gold_marker: Table 215
+  table_title: PB-10 Launch Meta campaigns
+  field: Decision gates
+- id: RET-159
+  question: According to the spec, what loading state applies to Knowledge Library?
+  answer_fact: Ingestion progress bars
+  gold_marker: Table 341
+  table_title: Knowledge Library
+  field: Loading state
+- id: RET-160
+  question: According to the spec, what layout applies to Specialist Directory?
+  answer_fact: Grid + detail
+  gold_marker: Table 339
+  table_title: Specialist Directory
+  field: Layout
+- id: RET-161
+  question: 'Glossary: mcp?'
+  answer_fact: Model Context Protocol
+  gold_marker: Table 398
+  table_title: Glossary
+  field: MCP
+- id: RET-162
+  question: For FEMA 1999 & NDI Rules 2019, what does the blueprint specify as the applicability?
+  answer_fact: Indian companies receiving foreign inves
+  gold_marker: Table 135
+  table_title: FEMA 1999 & NDI Rules 2019
+  field: Applicability
+- id: RET-163
+  question: What is the risks for CS-27 Seed-to-Series A dilution?
+  answer_fact: Pool too small later
+  gold_marker: Table 277
+  table_title: CS-27 Seed-to-Series A dilution
+  field: Risks
+- id: RET-164
+  question: According to the spec, what validation checklist applies to PB-40 Reduce customer churn?
+  answer_fact: Control groups for interventions
+  gold_marker: Table 245
+  table_title: PB-40 Reduce customer churn
+  field: Validation checklist
+- id: RET-165
+  question: For Healthcare business operations, what does the blueprint specify as the industry kpis?
+  answer_fact: Occupancy
+  gold_marker: Table 164
+  table_title: Healthcare business operations
+  field: Industry KPIs
+- id: RET-166
+  question: What is the expected outcome for Decision memory specification?
+  answer_fact: Quantified predictions with ranges and h
+  gold_marker: Table 200
+  table_title: Decision memory specification
+  field: Expected outcome
+- id: RET-167
+  question: 'Cloud kitchens: how its economics differ?'
+  answer_fact: Aggregator commission is the swing varia
+  gold_marker: Table 158
+  table_title: Cloud kitchens
+  field: How its economics differ
+- id: RET-168
+  question: 'SLA-17 Support first response: denominator?'
+  answer_fact: Tickets
+  gold_marker: Table 87
+  table_title: SLA-17 Support first response
+  field: Denominator
+- id: RET-169
+  question: According to the spec, what industry kpis applies to Logistics?
+  answer_fact: Cost/shipment
+  gold_marker: Table 169
+  table_title: Logistics
+  field: Industry KPIs
+- id: RET-170
+  question: What is the future developments for Manufacturing?
+  answer_fact: Industry 4
+  gold_marker: Table 168
+  table_title: Manufacturing
+  field: Future developments
+- id: RET-171
+  question: For Critic / Verifier specialist, what does the blueprint specify as the specialist identity?
+  answer_fact: critic
+  gold_marker: Table 191
+  table_title: Critic / Verifier specialist
+  field: Specialist identity
+- id: RET-172
+  question: 'PB-23 Conduct company valuation: validation checklist?'
+  answer_fact: 'Checks: g < WACC'
+  gold_marker: Table 228
+  table_title: PB-23 Conduct company valuation
+  field: Validation checklist
+- id: RET-173
+  question: For Phase 2 — Knowledge, what does the blueprint specify as the rollback plan?
+  answer_fact: Re-index from stored source
+  gold_marker: Table 373
+  table_title: Phase 2 — Knowledge
+  field: Rollback plan
+- id: RET-174
+  question: 'SLA-16 Supplier OTIF: denominator?'
+  answer_fact: Deliveries
+  gold_marker: Table 86
+  table_title: SLA-16 Supplier OTIF
+  field: Denominator
+- id: RET-175
+  question: According to the spec, what mobile behaviour applies to Audit Log?
+  answer_fact: List
+  gold_marker: Table 348
+  table_title: Audit Log
+  field: Mobile behaviour
+- id: RET-176
+  question: 'Finance specialist: error handling?'
+  answer_fact: Imbalance → trace
+  gold_marker: Table 181
+  table_title: Finance specialist
+  field: Error handling
+- id: RET-177
+  question: 'CS-11 Quick commerce vs own-site economics for a snack brand: business background?'
+  answer_fact: Healthy-snacks D2C brand
+  gold_marker: Table 261
+  table_title: CS-11 Quick commerce vs own-site economics for a snack brand
+  field: Business background
+- id: RET-178
+  question: According to the spec, what implementation plan applies to CS-21 COD confirmation to cut RTO?
+  answer_fact: Risk rules
+  gold_marker: Table 271
+  table_title: CS-21 COD confirmation to cut RTO
+  field: Implementation plan
+- id: RET-179
+  question: For SLA-09 Statutory filings on time, what does the blueprint specify as the target?
+  answer_fact: 100%
+  gold_marker: Table 79
+  table_title: SLA-09 Statutory filings on time
+  field: Target
+- id: RET-180
+  question: What is the constraints for CS-17 Corporate events working-capital squeeze?
+  answer_fact: No bank line
+  gold_marker: Table 267
+  table_title: CS-17 Corporate events working-capital squeeze
+  field: Constraints
+- id: RET-181
+  question: 'OP-03 Purchase planning: data requirements?'
+  answer_fact: SKU-level demand and supply data
+  gold_marker: Table 94
+  table_title: OP-03 Purchase planning
+  field: Data requirements
+- id: RET-182
+  question: 'Digital agencies: technology ecosystem?'
+  answer_fact: Ad platforms
+  gold_marker: Table 153
+  table_title: Digital agencies
+  field: Technology ecosystem
+- id: RET-183
+  question: 'PB-36 Audit software architecture: tools?'
+  answer_fact: Repo read
+  gold_marker: Table 241
+  table_title: PB-36 Audit software architecture
+  field: Tools
+- id: RET-184
+  question: 'Media and entertainment: customer acquisition?'
+  answer_fact: Platforms
+  gold_marker: Table 172
+  table_title: Media and entertainment
+  field: Customer acquisition
+- id: RET-185
+  question: According to the spec, what customer segments applies to Financial services?
+  answer_fact: Retail
+  gold_marker: Table 165
+  table_title: Financial services
+  field: Customer segments
+- id: RET-186
+  question: 'Companies Act, 2013 & MCA compliance: professional escalation?'
+  answer_fact: Company secretary / CA for filings and r
+  gold_marker: Table 124
+  table_title: Companies Act, 2013 & MCA compliance
+  field: Professional escalation
+- id: RET-187
+  question: For Agent Activity, what does the blueprint specify as the error state?
+  answer_fact: Feed error
+  gold_marker: Table 340
+  table_title: Agent Activity
+  field: Error state
+- id: RET-188
+  question: For Professional services, what does the blueprint specify as the source bibliography?
+  answer_fact: Professional body rules
+  gold_marker: Table 171
+  table_title: Professional services
+  field: Source bibliography
+- id: RET-189
+  question: For MSMED Act 2006, what does the blueprint specify as the key obligations?
+  answer_fact: Pay within 45 days
+  gold_marker: Table 139
+  table_title: MSMED Act 2006
+  field: Key obligations
+- id: RET-190
+  question: According to the spec, what evidence requirements applies to Benchmark specification format (complete example)?
+  answer_fact: Trace with code cells
+  gold_marker: Table 283
+  table_title: Benchmark specification format (complete example)
+  field: Evidence requirements
+- id: RET-191
+  question: What is the cost structure for D2C brands?
+  answer_fact: High gross margin
+  gold_marker: Table 145
+  table_title: D2C brands
+  field: Cost structure
+- id: RET-192
+  question: According to the spec, what kpis applies to PB-43 Conduct monthly financial close?
+  answer_fact: Days to close
+  gold_marker: Table 248
+  table_title: PB-43 Conduct monthly financial close
+  field: KPIs
+- id: RET-193
+  question: For PB-12 Optimise Google Ads, what does the blueprint specify as the methodology?
+  answer_fact: Structure by intent
+  gold_marker: Table 217
+  table_title: PB-12 Optimise Google Ads
+  field: Methodology
+- id: RET-194
+  question: 'CS-26 Acquisition with synergies: source designation?'
+  answer_fact: Illustrative teaching simulation — ficti
+  gold_marker: Table 276
+  table_title: CS-26 Acquisition with synergies
+  field: Source designation
+- id: RET-195
+  question: According to the spec, what success criteria applies to PB-32 Hire a key employee?
+  answer_fact: Offer accepted
+  gold_marker: Table 237
+  table_title: PB-32 Hire a key employee
+  field: Success criteria
+- id: RET-196
+  question: According to the spec, what preventive action applies to SLA-07 Month-end close?
+  answer_fact: Automate recs
+  gold_marker: Table 77
+  table_title: SLA-07 Month-end close
+  field: Preventive action
+- id: RET-197
+  question: 'RES-001 — Research: source references?'
+  answer_fact: Vol XI
+  gold_marker: Table 303
+  table_title: RES-001 — Research
+  field: Source references
+- id: RET-198
+  question: 'OPS-002 — Operations: ground truth?'
+  answer_fact: Computed
+  gold_marker: Table 295
+  table_title: OPS-002 — Operations
+  field: Ground truth
+- id: RET-199
+  question: What is the failure recovery for PB-41 Implement pricing changes?
+  answer_fact: Adverse reaction → rollback plan
+  gold_marker: Table 246
+  table_title: PB-41 Implement pricing changes
+  field: Failure recovery
+- id: RET-200
+  question: According to the spec, what failure patterns applies to EdTech?
+  answer_fact: Aggressive sales
+  gold_marker: Table 163
+  table_title: EdTech
+  field: Failure patterns

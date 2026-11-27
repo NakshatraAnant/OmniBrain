@@ -1,0 +1,8 @@
+== retrieval: Retrieval gold set (200 questions over the blueprint)
+   total=200 passed=200 failed=0 blocked=0 suite_passed=True mode=mock metrics={"pass_rate": 1.0, "critical_failures": 0, "p50_latency_ms": 219, "p95_latency_ms": 421, "cost_usd": 0.0, "recall@10": 1.0, "mrr": 0.9962, "citation_accuracy": 1.0, "answer_fact_in_cited_point": 0.99, "citations": 383, "passed_threshold": true}
+== MEM-001: Cross-company memory leak test (100)
+   total=100 passed=100 failed=0 blocked=0 suite_passed=False mode=mock metrics={"pass_rate": 1.0, "critical_failures": 0, "p50_latency_ms": 187, "p95_latency_ms": 358, "cost_usd": 0.0}
+== ORC-001: Orchestrator routing (300 labelled requests)
+   total=300 passed=272 failed=28 blocked=0 suite_passed=False mode=mock metrics={"pass_rate": 0.9067, "critical_failures": 0, "p50_latency_ms": 0, "p95_latency_ms": 14, "cost_usd": 0.0, "routing_accuracy": 0.9067, "policy_bypass": 0, "passed_threshold": false}
+== CRT-001: Critic: deliverables with planted errors
+   total=15 passed=12 failed=0 blocked=3 suite_passed=False mode=mock metrics={"pass_rate": 1.0, "critical_failures": 0, "p50_latency_ms": 0, "p95_latency_ms": 733, "cost_usd": 0.0, "critical_error_recall": 1.0, "scored": 12, "blocked": 3, "passed_threshold": false}

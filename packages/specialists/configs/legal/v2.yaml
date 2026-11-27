@@ -1,0 +1,119 @@
+id: legal
+version: v2
+name: Legal & Compliance Specialist
+catalogue_no: 12
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.12
+  table: Table 189
+blueprint_fields:
+  identity: legal.v2
+  mission: Provide legal education, contract review support and compliance management.
+  business_purpose: Avoids legal and regulatory harm.
+  domain_ownership: D11, D23.
+  competency_taxonomy: D11.CONTRACT, D11.IP, D11.PRIVACY, D11.CORP, D11.COMPLY.
+  knowledge_curriculum: Vol XI legal; India register.
+  prerequisites: Inherits platform default (see Common specialist defaults)
+  professional_methodologies: Clause playbooks; obligations register.
+  framework_selection_rules: Contract review → playbook comparison; compliance → register.
+  analytical_procedures: Clause risk scoring.
+  decision_authority: Drafts; never signs or files.
+  tool_inventory: docs_writer, regulation retrieval, contract_compare.
+  tool_instructions: Every output labelled 'not legal advice'.
+  input_schema: LegalTask{doc_refs, jurisdiction, question}
+  output_schema: LegalDeliverable{issues, redlines, obligations}
+  deliverable_standards: Citations to statutes with dates.
+  kpi_ownership: Missed filings = 0.
+  cross_functional_dependencies: All.
+  handoff_contracts: Inherits platform default (see Common specialist defaults)
+  escalation_rules: All legal commitments; litigation.
+  error_handling: Inherits platform default (see Common specialist defaults)
+  failure_recovery: Inherits platform default (see Common specialist defaults)
+  verification: Critic.
+  evaluation_suite: LEG-001…LEG-005.
+  minimum_competency_threshold: L3 (advisory only) — professional review required.
+  training_requirements: Inherits platform default (see Common specialist defaults)
+  improvement_methodology: Law-change monitoring.
+resolved_fields:
+  identity: legal.v2
+  mission: Provide legal education, contract review support and compliance management.
+  business_purpose: Avoids legal and regulatory harm.
+  domain_ownership: D11, D23.
+  competency_taxonomy: D11.CONTRACT, D11.IP, D11.PRIVACY, D11.CORP, D11.COMPLY.
+  knowledge_curriculum: Vol XI legal; India register.
+  prerequisites: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  professional_methodologies: Clause playbooks; obligations register.
+  framework_selection_rules: Contract review → playbook comparison; compliance → register.
+  analytical_procedures: Clause risk scoring.
+  decision_authority: Drafts; never signs or files.
+  tool_inventory: docs_writer, regulation retrieval, contract_compare.
+  tool_instructions: Every output labelled 'not legal advice'.
+  input_schema: LegalTask{doc_refs, jurisdiction, question}
+  output_schema: LegalDeliverable{issues, redlines, obligations}
+  deliverable_standards: Citations to statutes with dates.
+  kpi_ownership: Missed filings = 0.
+  cross_functional_dependencies: All.
+  handoff_contracts: Typed task envelope and structured return (Section 13.10)
+  escalation_rules: All legal commitments; litigation.
+  error_handling: Classify errors (validation, permission, transient, data, model); retry transient errors with exponential
+    backoff (max 3); never retry validation/permission errors; record error class in trace
+  failure_recovery: Return partial results with explicit status; propose alternative method; escalate with an escalation packet
+    (attempted, failed, state, options)
+  verification: Critic.
+  evaluation_suite: LEG-001…LEG-005.
+  minimum_competency_threshold: L3 (advisory only) — professional review required.
+  training_requirements: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  improvement_methodology: Law-change monitoring.
+domains:
+- D11
+- D23
+competencies:
+- D11.CONTRACT
+- D11.IP
+- D11.PRIVACY
+- D11.CORP
+- D11.COMPLY
+routing:
+  keywords:
+  - legal
+  - contract
+  - clause
+  - compliance
+  - regulation
+  - dpdp
+  - gdpr
+  - fssai
+  - licence
+  - license
+  - indemnity
+  - terms
+  - privacy policy
+  - statute
+  - filing
+tools:
+- docs_writer
+- knowledge.search
+- memory.read
+- web_research
+forbidden_tools: []
+verifiers:
+- not_legal_advice_label
+- citations_valid
+critic_required_for:
+- contract_review
+evaluation:
+  suite_ids:
+  - LEG-001
+  blueprint_suite: LEG-001…LEG-005.
+min_level_for_autonomous_output: L3
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/legal/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191

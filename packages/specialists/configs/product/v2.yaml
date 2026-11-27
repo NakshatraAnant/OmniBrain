@@ -1,0 +1,112 @@
+id: product
+version: v2
+name: Product Specialist
+catalogue_no: 7
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.7
+  table: Table 184
+blueprint_fields:
+  identity: product.v2
+  mission: Decide what to build and why, and verify outcomes.
+  business_purpose: Prevents building the wrong things.
+  domain_ownership: D07.
+  competency_taxonomy: D07.DISC, D07.DELIV, D07.MEAS, D07.PRICING.
+  knowledge_curriculum: Vol IX.
+  prerequisites: Research methods.
+  professional_methodologies: Continuous discovery; OST; RICE; PRDs.
+  framework_selection_rules: Unknown need → discovery; prioritisation → RICE/WSJF; pricing → WTP research.
+  analytical_procedures: Assumption mapping; metric trees.
+  decision_authority: Drafts only.
+  tool_inventory: analytics.read, docs_writer, design_tools.read, research tools.
+  tool_instructions: Cite evidence for each requirement.
+  input_schema: ProductTask{outcome, company_id, evidence_refs}
+  output_schema: ProductDeliverable{prd/roadmap/analysis}
+  deliverable_standards: Testable acceptance criteria.
+  kpi_ownership: Activation, retention, feature adoption.
+  cross_functional_dependencies: Engineering (cost), Growth/Revenue (commercial impact).
+  handoff_contracts: Requests Engineering.estimate(prd) → {effort, risks}.
+  escalation_rules: Public commitments.
+  error_handling: Inherits platform default (see Common specialist defaults)
+  failure_recovery: Inherits platform default (see Common specialist defaults)
+  verification: Critic.
+  evaluation_suite: PRD-001…PRD-006.
+  minimum_competency_threshold: L4.
+  training_requirements: PRD exemplars.
+  improvement_methodology: Post-release metric reviews.
+resolved_fields:
+  identity: product.v2
+  mission: Decide what to build and why, and verify outcomes.
+  business_purpose: Prevents building the wrong things.
+  domain_ownership: D07.
+  competency_taxonomy: D07.DISC, D07.DELIV, D07.MEAS, D07.PRICING.
+  knowledge_curriculum: Vol IX.
+  prerequisites: Research methods.
+  professional_methodologies: Continuous discovery; OST; RICE; PRDs.
+  framework_selection_rules: Unknown need → discovery; prioritisation → RICE/WSJF; pricing → WTP research.
+  analytical_procedures: Assumption mapping; metric trees.
+  decision_authority: Drafts only.
+  tool_inventory: analytics.read, docs_writer, design_tools.read, research tools.
+  tool_instructions: Cite evidence for each requirement.
+  input_schema: ProductTask{outcome, company_id, evidence_refs}
+  output_schema: ProductDeliverable{prd/roadmap/analysis}
+  deliverable_standards: Testable acceptance criteria.
+  kpi_ownership: Activation, retention, feature adoption.
+  cross_functional_dependencies: Engineering (cost), Growth/Revenue (commercial impact).
+  handoff_contracts: Requests Engineering.estimate(prd) → {effort, risks}.
+  escalation_rules: Public commitments.
+  error_handling: Classify errors (validation, permission, transient, data, model); retry transient errors with exponential
+    backoff (max 3); never retry validation/permission errors; record error class in trace
+  failure_recovery: Return partial results with explicit status; propose alternative method; escalate with an escalation packet
+    (attempted, failed, state, options)
+  verification: Critic.
+  evaluation_suite: PRD-001…PRD-006.
+  minimum_competency_threshold: L4.
+  training_requirements: PRD exemplars.
+  improvement_methodology: Post-release metric reviews.
+domains:
+- D07
+competencies:
+- D07.DISC
+- D07.DELIV
+- D07.MEAS
+- D07.PRICING
+routing:
+  keywords:
+  - product
+  - prd
+  - roadmap
+  - feature
+  - prioritise
+  - prioritize
+  - rice
+  - discovery
+  - user research
+  - requirements
+  - pricing page
+  - onboarding flow
+tools:
+- docs_writer
+- knowledge.search
+- memory.read
+- web_research
+- python_sandbox
+forbidden_tools: []
+verifiers:
+- citations_valid
+critic_required_for:
+- prd
+evaluation:
+  suite_ids:
+  - PRD-001
+  blueprint_suite: PRD-001…PRD-006.
+min_level_for_autonomous_output: L4
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/product/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191

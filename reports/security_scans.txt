@@ -1,0 +1,27 @@
+# Security scans 2026-11-27T08:21:27+05:30
+== secret scan (scripts/secret_scan.py: tracked-candidate files, high-entropy + known key patterns)
+secret scan: 0 findings in 271 files
+== bandit (python SAST, medium+ severity reported; reviewed false positives carry `# nosec <id>` with a justification)
+ Total issues (by severity):
+ Undefined: 0
+ Low: 35
+ Medium: 0
+ High: 0
+(Low = informational: subprocess calls with fixed argv, try/except/pass on best-effort paths, non-crypto random for jitter/sampling)
+== pip-audit (python dependency CVEs)
+No known vulnerabilities found
+== pnpm audit (web dependency advisories)
+No known vulnerabilities found
+== ruff security rules (S*, informational)
+packages\observability\omnibrain\observability\logging.py:32:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+packages\retrieval\omnibrain\retrieval\ingest.py:204:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+packages\retrieval\omnibrain\retrieval\search.py:109:15: S608 Possible SQL injection vector through string-based query construction
+packages\retrieval\omnibrain\retrieval\search.py:128:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+packages\tools\omnibrain\tools\connectors\base.py:91:72: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+packages\workflows\omnibrain\workflows\engine.py:135:70: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+scripts\dev.py:61:9: S603 `subprocess` call: check for execution of untrusted input
+scripts\dev.py:62:14: S603 `subprocess` call: check for execution of untrusted input
+scripts\dev.py:67:5: S603 `subprocess` call: check for execution of untrusted input
+scripts\gen_gold.py:51:11: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+scripts\secret_scan.py:24:26: S607 Starting a process with a partial executable path
+Found 19 errors.

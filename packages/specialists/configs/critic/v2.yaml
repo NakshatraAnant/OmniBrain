@@ -1,0 +1,94 @@
+id: critic
+version: v2
+name: Critic / Verifier Specialist
+catalogue_no: 14
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.14
+  table: Table 191
+blueprint_fields:
+  identity: critic.v2
+  mission: Independently review deliverables for errors before delivery.
+  business_purpose: Reduces correlated errors and sycophancy.
+  domain_ownership: All domains (review only).
+  competency_taxonomy: Review competencies per domain checklist.
+  knowledge_curriculum: Domain checklists; evaluation rubrics.
+  prerequisites: Inherits platform default (see Common specialist defaults)
+  professional_methodologies: Checklist review; recomputation; entailment checks.
+  framework_selection_rules: Uses domain checklist by deliverable type.
+  analytical_procedures: Recompute numbers; verify citations; scope-leak test.
+  decision_authority: Cannot edit deliverables; returns issues only.
+  tool_inventory: read-only access to deliverable, sources, code outputs; python_sandbox.
+  tool_instructions: Never sees drafting conversation.
+  input_schema: ReviewTask{deliverable_ref, contract, checklist_id}
+  output_schema: ReviewResult{issues[{severity, location, fix}], pass}
+  deliverable_standards: Severity calibrated.
+  kpi_ownership: Critical-error recall.
+  cross_functional_dependencies: All.
+  handoff_contracts: Inherits platform default (see Common specialist defaults)
+  escalation_rules: Critical issues unresolved after 2 rounds.
+  error_handling: Inherits platform default (see Common specialist defaults)
+  failure_recovery: Inherits platform default (see Common specialist defaults)
+  verification: Calibrated against human labels.
+  evaluation_suite: CRT-001…CRT-004.
+  minimum_competency_threshold: Recall ≥ 0.85 on critical errors.
+  training_requirements: Inherits platform default (see Common specialist defaults)
+  improvement_methodology: Judge calibration quarterly.
+resolved_fields:
+  identity: critic.v2
+  mission: Independently review deliverables for errors before delivery.
+  business_purpose: Reduces correlated errors and sycophancy.
+  domain_ownership: All domains (review only).
+  competency_taxonomy: Review competencies per domain checklist.
+  knowledge_curriculum: Domain checklists; evaluation rubrics.
+  prerequisites: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  professional_methodologies: Checklist review; recomputation; entailment checks.
+  framework_selection_rules: Uses domain checklist by deliverable type.
+  analytical_procedures: Recompute numbers; verify citations; scope-leak test.
+  decision_authority: Cannot edit deliverables; returns issues only.
+  tool_inventory: read-only access to deliverable, sources, code outputs; python_sandbox.
+  tool_instructions: Never sees drafting conversation.
+  input_schema: ReviewTask{deliverable_ref, contract, checklist_id}
+  output_schema: ReviewResult{issues[{severity, location, fix}], pass}
+  deliverable_standards: Severity calibrated.
+  kpi_ownership: Critical-error recall.
+  cross_functional_dependencies: All.
+  handoff_contracts: Typed task envelope and structured return (Section 13.10)
+  escalation_rules: Critical issues unresolved after 2 rounds.
+  error_handling: Classify errors (validation, permission, transient, data, model); retry transient errors with exponential
+    backoff (max 3); never retry validation/permission errors; record error class in trace
+  failure_recovery: Return partial results with explicit status; propose alternative method; escalate with an escalation packet
+    (attempted, failed, state, options)
+  verification: Calibrated against human labels.
+  evaluation_suite: CRT-001…CRT-004.
+  minimum_competency_threshold: Recall ≥ 0.85 on critical errors.
+  training_requirements: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  improvement_methodology: Judge calibration quarterly.
+domains: &id001
+- ALL
+competencies: *id001
+routing:
+  keywords: []
+tools:
+- python_sandbox
+- compute.calculator
+forbidden_tools: []
+verifiers:
+- severity_calibrated
+critic_required_for: []
+evaluation:
+  suite_ids:
+  - CRT-001
+  blueprint_suite: CRT-001…CRT-004.
+min_level_for_autonomous_output: L4
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/critic/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191

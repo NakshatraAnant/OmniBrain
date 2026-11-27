@@ -1,0 +1,128 @@
+id: analytics
+version: v2
+name: Analytics Specialist
+catalogue_no: 8
+source:
+  document: OMNIBRAIN_v2.0_ULTIMATE_MASTER_BLUEPRINT.docx
+  section: 13.6.8
+  table: Table 185
+blueprint_fields:
+  identity: analytics.v2
+  mission: Turn data into correct, causal-aware answers.
+  business_purpose: Protects decisions from bad data and spurious correlations.
+  domain_ownership: D12.
+  competency_taxonomy: D12.STATS, D12.EXP, D12.CAUSAL, D12.FCST, D12.BI.
+  knowledge_curriculum: Vol XI data science.
+  prerequisites: Inherits platform default (see Common specialist defaults)
+  professional_methodologies: Experiments; DiD; regression; forecasting.
+  framework_selection_rules: Causal question → experiment or quasi-experiment; prediction → forecasting with baselines.
+  analytical_procedures: SRM checks; power; diagnostics.
+  decision_authority: Read-only on source systems.
+  tool_inventory: sql.read, python_sandbox, bi.read.
+  tool_instructions: Never claim causation without identification strategy.
+  input_schema: AnalyticsTask{question, data_refs, decision}
+  output_schema: AnalyticsDeliverable{answer, method, assumptions, CI, code_ref}
+  deliverable_standards: Code attached; uncertainty quantified.
+  kpi_ownership: Data quality scores; forecast accuracy.
+  cross_functional_dependencies: All.
+  handoff_contracts: Provides experiment_result(test_id).
+  escalation_rules: Data integrity issues.
+  error_handling: Query errors → fix and rerun.
+  failure_recovery: Inherits platform default (see Common specialist defaults)
+  verification: Deterministic recomputation.
+  evaluation_suite: ANA-001…ANA-008.
+  minimum_competency_threshold: L4.
+  training_requirements: Inherits platform default (see Common specialist defaults)
+  improvement_methodology: Error post-mortems.
+resolved_fields:
+  identity: analytics.v2
+  mission: Turn data into correct, causal-aware answers.
+  business_purpose: Protects decisions from bad data and spurious correlations.
+  domain_ownership: D12.
+  competency_taxonomy: D12.STATS, D12.EXP, D12.CAUSAL, D12.FCST, D12.BI.
+  knowledge_curriculum: Vol XI data science.
+  prerequisites: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  professional_methodologies: Experiments; DiD; regression; forecasting.
+  framework_selection_rules: Causal question → experiment or quasi-experiment; prediction → forecasting with baselines.
+  analytical_procedures: SRM checks; power; diagnostics.
+  decision_authority: Read-only on source systems.
+  tool_inventory: sql.read, python_sandbox, bi.read.
+  tool_instructions: Never claim causation without identification strategy.
+  input_schema: AnalyticsTask{question, data_refs, decision}
+  output_schema: AnalyticsDeliverable{answer, method, assumptions, CI, code_ref}
+  deliverable_standards: Code attached; uncertainty quantified.
+  kpi_ownership: Data quality scores; forecast accuracy.
+  cross_functional_dependencies: All.
+  handoff_contracts: Provides experiment_result(test_id).
+  escalation_rules: Data integrity issues.
+  error_handling: Query errors → fix and rerun.
+  failure_recovery: Return partial results with explicit status; propose alternative method; escalate with an escalation packet
+    (attempted, failed, state, options)
+  verification: Deterministic recomputation.
+  evaluation_suite: ANA-001…ANA-008.
+  minimum_competency_threshold: L4.
+  training_requirements: Retrieval scopes for its volume; exemplar deliverables; owner preferences from memory; passing evaluation
+    suite
+  improvement_methodology: Error post-mortems.
+domains:
+- D12
+competencies:
+- D12.STATS
+- D12.EXP
+- D12.CAUSAL
+- D12.FCST
+- D12.BI
+routing:
+  keywords:
+  - analytics
+  - analyse
+  - analyze
+  - data
+  - a/b
+  - ab test
+  - experiment
+  - srm
+  - regression
+  - causal
+  - statistic
+  - forecast
+  - trend
+  - why did
+  - fell
+  - declined
+  - drop
+  - cohort
+  - dashboard
+  - kpi
+tools:
+- python_sandbox
+- compute.calculator
+- knowledge.search
+- memory.read
+- docs_writer
+- accounting.read
+- ads.read
+- crm.read
+forbidden_tools: []
+verifiers:
+- numbers_traceable_to_code
+- no_causal_claim_without_identification
+- citations_valid
+critic_required_for:
+- diagnosis
+evaluation:
+  suite_ids:
+  - ANA-001
+  - ANA-002
+  blueprint_suite: ANA-001…ANA-008.
+min_level_for_autonomous_output: L4
+retrieval_scopes:
+- curriculum.blueprint
+- company.{company_id}
+- project.{project_id}
+instructions_ref: prompts/analytics/v2.md
+version_history:
+- version: v2
+  date: '2026-11-26'
+  change: Initial implementation from blueprint v2.0 Tables 178–191
